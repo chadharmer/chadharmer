@@ -12,7 +12,7 @@ type Props = {
   phone?: boolean;
   /* Above-the-fold images: fetch early and preload. */
   eager?: boolean;
-  /* Click to enlarge. Off only for decorative imagery such as the hero collage. */
+  /* Click to enlarge. Turn off only for purely decorative imagery. */
   zoom?: boolean;
 };
 

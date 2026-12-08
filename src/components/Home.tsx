@@ -106,14 +106,6 @@ export function Hero() {
         </div>
       </section>
 
-      <div className="collage" role="group" aria-label="Screens from five products">
-        <Shot zoom={false} image="vtLesson" className="c1" eager sizes="(max-width: 759px) 100vw, (max-width: 1240px) 53vw, 620px" />
-        <Shot zoom={false} image="ryMatch" className="c2" sizes="(max-width: 759px) 100vw, (max-width: 1240px) 44vw, 510px" />
-        <Shot zoom={false} image="rrFit" className="c3" sizes="(max-width: 759px) 1px, (max-width: 1240px) 40vw, 465px" />
-        <Shot zoom={false} image="rmsResults" className="c4" phone sizes="(max-width: 759px) 50vw, 130px" />
-        <Shot zoom={false} image="gsResult" className="c5" phone sizes="(max-width: 759px) 50vw, 130px" />
-      </div>
-
       <ul className="proof" aria-label="Selected accomplishments">
         {accomplishments.map((a) => (
           <li key={a.value}>

@@ -114,7 +114,7 @@ figure { margin: 0; }
 figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
 
 /* ---------- hero ---------- */
-.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding: clamp(28px, 5vw, 64px) 0 clamp(28px, 3.5vw, 44px); }
+.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding: clamp(48px, 9vw, 128px) 0 clamp(40px, 6vw, 80px); }
 .hero h1 { white-space: nowrap; font-size: clamp(44px, 6.2vw, 84px); font-weight: 800; letter-spacing: -0.04em; line-height: .95; margin-bottom: 18px; }
 .disciplines { display: flex; flex-wrap: wrap; font-size: clamp(17px, 1.6vw, 20px); font-weight: 600; color: #d7d9df; }
 .disciplines li { list-style: none; }
@@ -122,15 +122,8 @@ figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
 .hero .intro p { font-size: 17px; line-height: 1.6; color: #c9cbd2; max-width: 40em; }
 .hero .ctas { margin-top: 22px; }
 
-.collage { position: relative; aspect-ratio: 1240 / 600; margin-bottom: clamp(28px, 4vw, 48px); }
-.collage .shot { position: absolute; border-color: rgba(255, 255, 255, .12); box-shadow: 0 24px 50px rgba(0, 0, 0, .5); }
-.collage .c1 { left: 0; top: 0; width: 53%; aspect-ratio: 1.72; }
-.collage .c2 { right: 0; top: 0; width: 44%; aspect-ratio: 1.5; }
-.collage .c3 { left: 22%; bottom: 0; width: 40%; aspect-ratio: 1.94; z-index: 2; }
-.collage .c4 { right: 12.5%; bottom: 0; width: 10.6%; aspect-ratio: .458; border-radius: 18px; z-index: 3; }
-.collage .c5 { right: 0; bottom: 4%; width: 10.6%; aspect-ratio: .46; border-radius: 18px; z-index: 3; }
 
-.proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink-line); padding: 24px 0 clamp(40px, 5vw, 64px); }
+.proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink-line); padding: 28px 0 clamp(56px, 8vw, 112px); }
 .proof li { list-style: none; padding: 0 20px; border-left: 1px solid var(--ink-line); }
 .proof li:first-child { padding-left: 0; border-left: 0; }
 .proof .v { display: block; font-size: clamp(28px, 2.8vw, 36px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 6px; white-space: nowrap; }
@@ -353,11 +346,6 @@ a.prod:hover { filter: brightness(1.12); }
   .hero h1 { font-size: clamp(44px, 13vw, 64px); }
   .disciplines { flex-direction: column; gap: 2px; font-size: 17px; }
   .disciplines li:not(:last-child)::after { content: none; }
-  .collage { aspect-ratio: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .collage .shot { position: relative; inset: auto; width: auto; }
-  .collage .c1, .collage .c2 { grid-column: 1 / -1; aspect-ratio: 1.25; }
-  .collage .c3 { display: none; }
-  .collage .c4, .collage .c5 { border-radius: 16px; }
   .proof { gap: 22px 14px; }
   .proof li { padding: 0 !important; border: 0 !important; }
   .proof .v { white-space: normal; font-size: 27px; }
