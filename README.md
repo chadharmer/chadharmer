@@ -1,46 +1,52 @@
 # chadharmer.com
 
-A modern product-builder website — premium, dark-mode, SaaS aesthetic.
-Not a resume. Not a portfolio template. Evidence of how Chad thinks and builds.
+Chad Harmer's professional site: product strategy, business transformation and
+applied AI, shown through five product experiences and their case studies.
 
 ## Stack
 
-- **Next.js 16** (App Router, React 19, Turbopack)
-- **Tailwind CSS v4** (CSS-first config via `@theme`)
-- **Motion** (`motion/react`) for subtle scroll/entrance animation
-- **Geist** Sans + Mono typography
-- Fully static — prerendered, zero client data fetching
+- Next.js 16 (App Router, React 19), fully static
+- Plain CSS design system in `src/app/globals.css` (no CSS framework)
+- Schibsted Grotesk and Source Serif 4 through `next/font/google`
+- Vercel Analytics
 
 ## Structure
 
 ```
 src/
   app/
-    layout.tsx          Fonts, metadata, viewport
-    page.tsx            Composes the homepage sections
-    globals.css         Design tokens + utilities (grid, noise, gradients)
+    layout.tsx            Fonts, metadata, header and footer
+    page.tsx              Homepage
+    work/page.tsx         Work index
+    work/[slug]/page.tsx  Case studies (statically generated)
+    opengraph-image.png   Social image (and twitter-image.png)
+    sitemap.ts, robots.ts
   components/
-    layout/             Nav (scroll-aware, mobile menu), Footer
-    sections/           Hero, FeaturedProducts, HowIBuild,
-                        Experience, Writing, Contact
-    ui/                 Container, Reveal, SectionHeading (shared primitives)
+    Home.tsx              Homepage sections
+    CaseStudy.tsx         Case study template
+    Diagrams.tsx          VeraTeach, Ryger and Grocery Sidekick diagrams
+    Shot.tsx              Framed, optimized product screenshot
   lib/
-    content.ts          Single source of truth for all copy/data
-    cn.ts               className joiner
+    site.ts               Homepage and site copy
+    case-studies.ts       Case study copy
+    images.ts             Every product image, with size and alt text
+public/work/              Product screenshots (demo or seeded data only)
 ```
 
-Content lives entirely in `src/lib/content.ts` — edit copy there without
-touching layout or styling.
+Copy lives in `src/lib`; edit it there without touching layout or styling.
+Figures are traced in a private claims reference kept outside this repository.
+Change a number only alongside that reference.
 
 ## Develop
 
 ```bash
 npm run dev      # http://localhost:3000
 npm run build    # production build
-npm start        # serve production build
+npm start        # serve the production build
 npm run lint
 ```
 
 ## Deploy
 
-Optimized for Vercel — push to a connected repo, or `vercel deploy`.
+Vercel, through the connected Git repository. Branches get preview deployments;
+`main` deploys to production.

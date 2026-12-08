@@ -1,61 +1,65 @@
 import type { Metadata, Viewport } from "next";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import { Schibsted_Grotesk, Source_Serif_4 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { site } from "@/lib/site";
 import "./globals.css";
 
-const title = "Chad Harmer — AI & Platform Product Leader";
-const description =
-  "Product leader with 15+ years of enterprise product, platform and process work and hands-on experience designing, building and operating production AI products.";
+const sans = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://chadharmer.com"),
+  metadataBase: new URL(site.url),
   title: {
-    default: title,
+    default: site.title,
     template: "%s · Chad Harmer",
   },
-  description,
+  description: site.description,
   keywords: [
     "Chad Harmer",
-    "AI Product Manager",
-    "Platform Product Manager",
-    "Principal Product Manager",
-    "Product leadership",
-    "RAG and retrieval",
-    "AI evaluation",
-    "Human-in-the-loop",
+    "Product strategy",
+    "Business transformation",
+    "Process management",
+    "Applied AI",
+    "AI product management",
+    "AI strategy",
+    "AI enablement",
+    "Product innovation",
   ],
-  authors: [{ name: "Chad Harmer" }],
+  authors: [{ name: site.name }],
+  alternates: { canonical: "/" },
   openGraph: {
-    title,
-    description,
-    url: "https://chadharmer.com",
-    siteName: "Chad Harmer",
+    title: site.title,
+    description: site.description,
+    url: site.url,
+    siteName: site.name,
     type: "website",
+    locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title,
-    description,
+    title: site.title,
+    description: site.description,
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08090b",
+  themeColor: "#0d0f13",
   width: "device-width",
   initialScale: 1,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
-        {children}
+    <html lang="en-US" className={`${sans.variable} ${serif.variable}`}>
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
         <Analytics />
       </body>
     </html>
