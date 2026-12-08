@@ -22,9 +22,6 @@ import {
 /* Rendered widths. Content is at most 1160px wide (1240 less the gutters). */
 const W = {
   full: "(max-width: 1240px) 100vw, 1160px",
-  twoThirds: "(max-width: 759px) 100vw, (max-width: 1240px) 66vw, 770px",
-  third: "(max-width: 759px) 50vw, (max-width: 1240px) 33vw, 385px",
-  half: "(max-width: 759px) 100vw, (max-width: 1240px) 50vw, 580px",
   phone: "(max-width: 759px) 33vw, (max-width: 1099px) 30vw, 180px",
 };
 
@@ -132,17 +129,7 @@ export function VeraTeachChapter() {
           <p>{v.body}</p>
           <p className="quote">{v.quote}</p>
         </ChapterHead>
-        <div className="vtg">
-          <Shot image="vtLesson" className="main" sizes={W.twoThirds} />
-          <div className="side">
-            <Shot image="vtQuiz" sizes={W.third} />
-            <Shot image="vtPublish" sizes={W.third} />
-          </div>
-        </div>
-        <div className="vtg2">
-          <Shot image="vtUnit" sizes={W.half} />
-          <Shot image="vtGrading" sizes={W.half} />
-        </div>
+        <Shot image="vtLesson" browser sizes={W.full} />
         <Caps items={v.capabilities} />
         <VtPhilosophy />
         <LinkRow caseHref="/work/verateach" caseLabel="VeraTeach case study" links={v.links} />
@@ -173,14 +160,7 @@ export function RygerChapters() {
           <ChapterHead id="rr-title" kicker={rygerResume.kicker} title={rygerResume.title}>
             <p>{rygerResume.body}</p>
           </ChapterHead>
-          <div className="rrg">
-            <div className="stack">
-              <Shot image="rrFit" className="a" sizes="(max-width: 1099px) 100vw, 560px" />
-              <Shot image="rrStory" className="b" sizes="560px" />
-            </div>
-            <Shot image="rrResume" className="r1" sizes="(max-width: 759px) 62vw, (max-width: 1099px) 54vw, 350px" />
-            <Shot image="rrImprove" className="r2 center" phone sizes="(max-width: 759px) 38vw, (max-width: 1099px) 46vw, 200px" />
-          </div>
+          <Shot image="rrFit" browser sizes={W.full} />
           <Caps items={rygerResume.capabilities} />
           <LinkRow caseHref="/work/ryger-resume" caseLabel="Ryger Resume case study" links={rygerResume.links} />
         </div>
@@ -191,10 +171,7 @@ export function RygerChapters() {
           <ChapterHead id="ry-title" kicker={rygerRecruiter.kicker} title={rygerRecruiter.title}>
             <p>{rygerRecruiter.body}</p>
           </ChapterHead>
-          <div className="ryg">
-            <Shot image="ryMatch" className="main" sizes={W.twoThirds} />
-            <Shot image="ryReview" className="side" sizes={W.third} />
-          </div>
+          <Shot image="ryMatch" browser sizes={W.full} />
           <Caps items={rygerRecruiter.capabilities} />
           <LinkRow caseHref="/work/ryger-recruiter" caseLabel="Ryger Recruiter case study" links={rygerRecruiter.links} />
         </div>
@@ -231,8 +208,7 @@ export function ReadMyStripChapter() {
             <h4>{r.studio.title}</h4>
             <p>{r.studio.body}</p>
           </div>
-          <Shot image="msScanReview" className="a" sizes={W.twoThirds} />
-          <Shot image="msChartCheck" className="b" sizes={W.third} />
+          <Shot image="msChartCheck" browser sizes={W.full} />
         </div>
         <LinkRow caseHref="/work/readmystrip" caseLabel="ReadMyStrip case study" links={r.links} />
       </div>

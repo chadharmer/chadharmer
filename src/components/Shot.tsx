@@ -10,39 +10,55 @@ type Props = {
   className?: string;
   style?: CSSProperties;
   phone?: boolean;
+  /* A complete application window: shown whole, at its own proportions, in a
+     plain browser frame. Used the same way for every web product. */
+  browser?: boolean;
+  /* Shown whole, at its own proportions, without a frame. */
+  natural?: boolean;
   /* Above-the-fold images: fetch early and preload. */
   eager?: boolean;
   /* Click to enlarge. Turn off only for purely decorative imagery. */
   zoom?: boolean;
 };
 
-/* A product screenshot inside a framed tile. The tile sets the aspect ratio;
-   the image fills it from the top left, so tall screens crop to their header. */
-export function Shot({ image, sizes, className, style, phone, eager, zoom = true }: Props) {
+/* A product screenshot. Phone screens fill a tile that sets the aspect ratio;
+   web screenshots (browser or natural) are never cropped. */
+export function Shot({ image, sizes, className, style, phone, browser, natural, eager, zoom = true }: Props) {
   const im = images[image];
-  const cls = ["shot", phone && "phone", className].filter(Boolean).join(" ");
-  const pic = (
-    <Image
-      src={im.src}
-      alt={im.alt}
-      fill
-      sizes={sizes}
-      quality={85}
-      preload={eager}
-      loading={eager ? "eager" : "lazy"}
-      fetchPriority={eager ? "high" : undefined}
-    />
+  const whole = browser || natural;
+  const cls = ["shot", phone && "phone", browser && "browser", natural && "natural", className].filter(Boolean).join(" ");
+  const loading = {
+    preload: eager,
+    loading: eager ? ("eager" as const) : ("lazy" as const),
+    fetchPriority: eager ? ("high" as const) : undefined,
+  };
+  const pic = whole ? (
+    <Image src={im.src} alt={im.alt} width={im.width} height={im.height} sizes={sizes} quality={85} {...loading} />
+  ) : (
+    <Image src={im.src} alt={im.alt} fill sizes={sizes} quality={85} {...loading} />
+  );
+  const body = browser ? (
+    <>
+      <span className="bar" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </span>
+      {pic}
+    </>
+  ) : (
+    pic
   );
   if (!zoom) {
     return (
       <div className={cls} style={style}>
-        {pic}
+        {body}
       </div>
     );
   }
   return (
     <Zoomable src={im.src} width={im.width} height={im.height} alt={im.alt} className={cls} style={style}>
-      {pic}
+      {body}
     </Zoomable>
   );
 }

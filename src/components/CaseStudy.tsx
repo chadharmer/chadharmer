@@ -5,9 +5,19 @@ import { Shot } from "./Shot";
 import { images, type ImageKey } from "@/lib/images";
 
 const FULL = "(max-width: 1240px) 100vw, 1160px";
-/* Wide figures keep their own proportions, but very tall screens are cropped to
-   a landscape window from the top so a single image never dominates the page. */
-const wideAspect = (k: ImageKey) => Math.max(images[k].width / images[k].height, 1.6);
+/* Complete application windows, shown in the same browser frame as on the homepage. */
+const WINDOWS: ReadonlySet<ImageKey> = new Set<ImageKey>(["vtLesson", "rrFit", "rrResume", "ryMatch", "msChartCheck"]);
+/* Web screenshots are never cropped. A tall one is shown narrower, centered,
+   so it keeps its proportions without dominating the page. */
+function WebShot({ image, sizes, eager }: { image: ImageKey; sizes: string; eager?: boolean }) {
+  const aspect = images[image].width / images[image].height;
+  const style = aspect < 1.4 ? { maxWidth: Math.round(720 * aspect), marginInline: "auto" } : undefined;
+  return WINDOWS.has(image) ? (
+    <Shot image={image} browser sizes={sizes} eager={eager} style={style} />
+  ) : (
+    <Shot image={image} natural sizes={sizes} eager={eager} style={style} />
+  );
+}
 
 const HALF = "(max-width: 759px) 100vw, (max-width: 1240px) 50vw, 580px";
 
@@ -16,8 +26,8 @@ function FigureView({ figure }: { figure: Figure }) {
   switch (figure.kind) {
     case "wide":
       inner = (
-        <div className="fig-wide" style={{ "--ar": figure.aspect ?? wideAspect(figure.image) } as React.CSSProperties}>
-          <Shot image={figure.image} sizes={FULL} />
+        <div className="fig-wide">
+          <WebShot image={figure.image} sizes={FULL} />
         </div>
       );
       break;
@@ -25,7 +35,7 @@ function FigureView({ figure }: { figure: Figure }) {
       inner = (
         <div className="fig-pair">
           {figure.images.map((i) => (
-            <Shot key={i} image={i} sizes={HALF} />
+            <WebShot key={i} image={i} sizes={HALF} />
           ))}
         </div>
       );
@@ -40,7 +50,7 @@ function FigureView({ figure }: { figure: Figure }) {
       );
       break;
     case "aside":
-      inner = <Shot image={figure.image} className="center" sizes="(max-width: 759px) 100vw, 420px" />;
+      inner = <Shot image={figure.image} natural sizes="(max-width: 759px) 100vw, 420px" />;
       break;
   }
   return (
@@ -81,7 +91,7 @@ function SectionView({ s }: { s: Section }) {
           {!aside && body}
         </div>
         {aside && (
-          <div className="withaside" style={{ marginTop: "clamp(20px, 3vw, 32px)", ["--ar" as string]: 0.62 }}>
+          <div className="withaside" style={{ marginTop: "clamp(20px, 3vw, 32px)" }}>
             {body}
             <FigureView figure={aside} />
           </div>
@@ -155,12 +165,12 @@ export function CaseStudyView({ c }: { c: CaseStudy }) {
           </dl>
           {c.hero.kind === "wide" ? (
             <div className="case-figure fig-wide">
-              <Shot image={c.hero.image} eager sizes={FULL} />
+              <WebShot image={c.hero.image} eager sizes={FULL} />
             </div>
           ) : c.hero.kind === "pair" ? (
             <div className="case-figure fig-pair">
               {c.hero.images.map((im, n) => (
-                <Shot key={im} image={im} eager={n === 0} sizes={HALF} />
+                <WebShot key={im} image={im} eager={n === 0} sizes={HALF} />
               ))}
             </div>
           ) : c.hero.kind === "phones" ? (

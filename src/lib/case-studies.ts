@@ -14,7 +14,7 @@ import { links, type Link } from "./site";
 export type Theme = "vt" | "rp" | "rr" | "ry" | "rms" | "gs";
 
 export type Figure =
-  | { kind: "wide"; image: ImageKey; caption?: string; aspect?: number }
+  | { kind: "wide"; image: ImageKey; caption?: string }
   | { kind: "pair"; images: [ImageKey, ImageKey]; caption?: string }
   | { kind: "phones"; images: ImageKey[]; caption?: string }
   | { kind: "aside"; image: ImageKey; caption?: string };
@@ -270,7 +270,7 @@ export const caseStudies: CaseStudy[] = [
           "Model choices are made through repeatable evaluation across representative personas and jobs. In a controlled comparison, a model change cut resume generation time by almost two-thirds at slightly lower cost.",
         ],
         stats: [{ value: "38.7s → 14.0s", label: "Resume generation time in a controlled model comparison" }],
-        figure: { kind: "aside", image: "rrResume", caption: "A tailored resume, with an explanation of how it matches the posting." },
+        figure: { kind: "wide", image: "rrResume", caption: "A tailored resume for the job, shown with synthetic demo data." },
       },
       {
         id: "platform",

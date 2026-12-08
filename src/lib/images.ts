@@ -67,16 +67,16 @@ export const images = {
 
   /* Ryger Resume */
   rrFit: img(
-    "/work/ryger/resume-job-summary.webp",
-    1200,
-    617,
-    "Ryger Resume job-fit analysis for a Distribution Operations Manager role: where the candidate matches and what is missing or unclear.",
+    "/work/ryger/resume-job-overview.png",
+    2880,
+    2000,
+    "A Ryger Resume job page for a Distribution Operations Manager role: a fit score of 94 with a plain-language summary, the requirements the candidate matches, the main gap with a prompt to add relevant experience, and the tailored resume already built. Shown with synthetic demo data.",
   ),
   rrResume: img(
-    "/work/ryger/resume-job-resume.webp",
-    1200,
-    1547,
-    "A tailored resume generated for a specific job from the candidate's own experience, with PDF and DOCX downloads.",
+    "/work/ryger/resume-job-resume-tab.png",
+    2880,
+    2068,
+    "The tailored resume Ryger Resume built for that job, in the job page's Resume tab with design, edit and download controls. Shown with synthetic demo data.",
   ),
   rrImprove: img(
     "/work/ryger/resume-job-improve-phone.webp",
