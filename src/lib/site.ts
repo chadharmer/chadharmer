@@ -167,7 +167,7 @@ export const rygerResume = {
   capabilities: [
     { title: "Structured career profile", body: "Accomplishments, responsibilities, skills and evidence, organized by role" },
     { title: "Job-fit analysis", body: "Qualifications and transferable experience assessed for each role, with clear guidance on what is missing or unclear" },
-    { title: "Grounded resumes", body: "Composed from the person's own experience, and designed never to invent it" },
+    { title: "Grounded resumes", body: "Composed from the person's own experience, and grounded in the person's documented experience" },
     { title: "Context that carries forward", body: "Answers given to improve fit for one job are saved to the Career Story for future opportunities" },
   ],
   links: [links.rygerResume],

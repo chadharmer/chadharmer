@@ -29,10 +29,10 @@ export const images = {
     "VeraTeach lesson workspace showing a biology lesson with its objective, guided lesson sections, class context and materials.",
   ),
   vtUnit: img(
-    "/work/verateach/unit-continuity-2026-12.png",
+    "/work/verateach/unit-continuity-2026-12-08.png",
     2016,
-    1706,
-    "A VeraTeach unit on cellular energy: the unit plan and its end-of-unit goal, eight connected lessons in teaching order, and unit pacing.",
+    1756,
+    "A VeraTeach unit on cellular energy: the unit plan, eight connected lessons in teaching order with the first taught, today's lesson and the rest of the week scheduled, a check-in on how today's class went, and unit pacing.",
   ),
   vtQuiz: img(
     "/work/verateach/quiz-answer-key-2026-12.png",
