@@ -149,10 +149,10 @@ export const images = {
     "Water settings used for treatment amounts.",
   ),
   msScanReview: img(
-    "/work/readmystrip/model-studio-scan-review-2026-12.png",
-    2500,
-    1580,
-    "Model Studio scan review on demo data: each pad on a straightened strip paired with its row on a synthetic demo chart, beside the chart and the photo as taken.",
+    "/work/readmystrip/model-studio-scan-review-2026-12-08.png",
+    3200,
+    2000,
+    "Model Studio scan review on synthetic demo data: the straightened strip with each extracted pad linked to its chemical and its reference swatch row, the original chart beside it, and the strip photo as taken with controls for which end is the handle.",
   ),
   msChartCheck: img(
     "/work/readmystrip/model-studio-chart-check.png",

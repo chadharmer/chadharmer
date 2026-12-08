@@ -6,7 +6,7 @@ import { images, type ImageKey } from "@/lib/images";
 
 const FULL = "(max-width: 1240px) 100vw, 1160px";
 /* Complete application windows, shown in the same browser frame as on the homepage. */
-const WINDOWS: ReadonlySet<ImageKey> = new Set<ImageKey>(["vtLesson", "rrFit", "rrResume", "ryMatch", "msChartCheck"]);
+const WINDOWS: ReadonlySet<ImageKey> = new Set<ImageKey>(["vtLesson", "rrFit", "rrResume", "ryMatch", "msScanReview", "msChartCheck"]);
 /* Web screenshots are never cropped. A tall one is shown narrower, centered,
    so it keeps its proportions without dominating the page. */
 function WebShot({ image, sizes, eager }: { image: ImageKey; sizes: string; eager?: boolean }) {

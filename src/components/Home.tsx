@@ -208,7 +208,7 @@ export function ReadMyStripChapter() {
             <h4>{r.studio.title}</h4>
             <p>{r.studio.body}</p>
           </div>
-          <Shot image="msChartCheck" browser sizes={W.full} />
+          <Shot image="msScanReview" browser sizes={W.full} />
         </div>
         <LinkRow caseHref="/work/readmystrip" caseLabel="ReadMyStrip case study" links={r.links} />
       </div>
