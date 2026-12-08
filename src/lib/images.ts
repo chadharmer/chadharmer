@@ -29,22 +29,16 @@ export const images = {
     "VeraTeach lesson workspace showing a biology lesson with its objective, guided lesson sections, class context and materials.",
   ),
   vtUnit: img(
-    "/work/verateach/unit-continuity.png",
+    "/work/verateach/unit-continuity-2026-12.png",
     2016,
-    1630,
-    "A VeraTeach unit, Cellular Energy, with eight connected lessons in teaching order, today's lesson and the week's schedule, a check-in on how today's class went, and unit pacing.",
-  ),
-  vtCheckin: img(
-    "/work/verateach/next-lesson-checkin.png",
-    1110,
-    640,
-    "A class card asking how yesterday's lesson went, with the note that the answer shapes the next lesson.",
+    1706,
+    "A VeraTeach unit on cellular energy: the unit plan and its end-of-unit goal, eight connected lessons in teaching order, and unit pacing.",
   ),
   vtQuiz: img(
-    "/work/verateach/quiz-answer-key.png",
-    1600,
-    1150,
-    "A generated quiz in teacher view with answer keys and explanations.",
+    "/work/verateach/quiz-answer-key-2026-12.png",
+    1648,
+    1592,
+    "A unit quiz in teacher view with its answer key: each correct answer marked, with an explanation of why.",
   ),
   vtGrading: img(
     "/work/verateach/grading-workspace.png",
@@ -155,42 +149,36 @@ export const images = {
     "Water settings used for treatment amounts.",
   ),
   msScanReview: img(
-    "/work/readmystrip/model-studio-scan-review.png",
-    2880,
-    1800,
-    "Model Studio scan review on demo data: each pad on a straightened strip paired with its row on a synthetic demo chart.",
+    "/work/readmystrip/model-studio-scan-review-2026-12.png",
+    2500,
+    1580,
+    "Model Studio scan review on demo data: each pad on a straightened strip paired with its row on a synthetic demo chart, beside the chart and the photo as taken.",
   ),
-  msColorMatch: img(
-    "/work/readmystrip/model-studio-color-matching.png",
+  msChartCheck: img(
+    "/work/readmystrip/model-studio-chart-check.png",
     2880,
     1800,
-    "Model Studio blind color-matching on demo data: choosing which printed reference matches a pad.",
+    "Model Studio chart check on demo data: a synthetic demo chart with each printed swatch, one marked for glare, and a verdict on whether the chart is usable.",
   ),
 
   /* Grocery Sidekick 1.0.7: simulator captures and cropped store frames */
   gsResult: img(
-    "/work/grocery-sidekick/result.png",
+    "/work/grocery-sidekick/result-2026-12.png",
     1320,
     2868,
     "A scan result for a vanilla soymilk: Found Soy, with the ingredients responsible, and a card offering similar products that clear everything the shopper watches for.",
   ),
   gsAlternatives: img(
-    "/work/grocery-sidekick/alternatives.png",
+    "/work/grocery-sidekick/alternatives-2026-12.png",
     1320,
     2868,
-    "Other options from the same shelf, milk and plant milk, each marked as clearing everything the shopper watches for.",
+    "Other options from the milk and plant milk shelf: vanilla almond and coconut milks from three brands, each marked as clearing everything the shopper watches for.",
   ),
   gsIngredients: img(
-    "/work/grocery-sidekick/ingredients.png",
-    1108,
-    2128,
-    "An ingredient list with a plain-language explanation of carrageenan and why some people avoid it.",
-  ),
-  gsPreferences: img(
-    "/work/grocery-sidekick/preferences.png",
-    1108,
-    2128,
-    "Choosing what to watch for: allergens such as gluten and alpha-gal, and other ingredients like seed oils.",
+    "/work/grocery-sidekick/ingredients-2026-12.png",
+    1320,
+    2868,
+    "An ingredient list with a plain-language explanation of natural flavors.",
   ),
 } satisfies Record<string, Img>;
 

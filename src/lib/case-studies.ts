@@ -266,7 +266,7 @@ export const caseStudies: CaseStudy[] = [
         eyebrow: "Grounded generation",
         title: "Resumes composed from the person's own experience",
         body: [
-          "The resume writer works from original passages of the person's experience rather than short excerpts, so accomplishments keep their context and specifics. The system is designed never to invent experience, and automated grounding analysis compares each generated resume with its source evidence.",
+          "The resume writer works from original passages of the person's experience rather than short excerpts, so accomplishments keep their context and specifics. The system is designed never to invent experience. An automated grounding check compares each generated resume with the person's own sources and removes any skill or certification the evidence does not support.",
           "Model choices are made through repeatable evaluation across representative personas and jobs. In a controlled comparison, a model change cut resume generation time by almost two-thirds at slightly lower cost.",
         ],
         stats: [{ value: "38.7s → 14.0s", label: "Resume generation time in a controlled model comparison" }],
@@ -412,7 +412,7 @@ export const caseStudies: CaseStudy[] = [
           "Model Studio is a purpose-built application for the product's computer vision research. It supports blind labeling, hash-frozen versioned datasets, an append-only label log, reviewer-repeatability measurement, and experiments comparing models and ways of representing a test pad. A data-permission gate controls what may be used for training.",
           "Its evaluation rule is simple: agreement with another AI is never presented as accuracy.",
         ],
-        figure: { kind: "pair", images: ["msScanReview", "msColorMatch"], caption: "Model Studio, shown with its demo dataset." },
+        figure: { kind: "pair", images: ["msScanReview", "msChartCheck"], caption: "Model Studio, shown with its demo dataset." },
       },
       {
         id: "research",
@@ -462,7 +462,7 @@ export const caseStudies: CaseStudy[] = [
       { label: "Core technology", value: "Batch AI classification, AI quality screening, on-device catalog" },
     ],
     links: [links.grocerySidekickIos, links.grocerySidekickAndroid],
-    hero: { kind: "phones", images: ["gsPreferences", "gsResult", "gsAlternatives", "gsIngredients"] },
+    hero: { kind: "phones", images: ["gsResult", "gsAlternatives", "gsIngredients"] },
     sections: [
       {
         id: "experience",

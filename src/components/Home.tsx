@@ -107,11 +107,11 @@ export function Hero() {
       </section>
 
       <div className="collage" role="group" aria-label="Screens from five products">
-        <Shot image="vtLesson" className="c1" eager sizes="(max-width: 759px) 100vw, (max-width: 1240px) 53vw, 620px" />
-        <Shot image="ryMatch" className="c2" sizes="(max-width: 759px) 100vw, (max-width: 1240px) 44vw, 510px" />
-        <Shot image="rrFit" className="c3" sizes="(max-width: 759px) 1px, (max-width: 1240px) 40vw, 465px" />
-        <Shot image="rmsResults" className="c4" phone sizes="(max-width: 759px) 50vw, 130px" />
-        <Shot image="gsResult" className="c5" phone sizes="(max-width: 759px) 50vw, 130px" />
+        <Shot zoom={false} image="vtLesson" className="c1" eager sizes="(max-width: 759px) 100vw, (max-width: 1240px) 53vw, 620px" />
+        <Shot zoom={false} image="ryMatch" className="c2" sizes="(max-width: 759px) 100vw, (max-width: 1240px) 44vw, 510px" />
+        <Shot zoom={false} image="rrFit" className="c3" sizes="(max-width: 759px) 1px, (max-width: 1240px) 40vw, 465px" />
+        <Shot zoom={false} image="rmsResults" className="c4" phone sizes="(max-width: 759px) 50vw, 130px" />
+        <Shot zoom={false} image="gsResult" className="c5" phone sizes="(max-width: 759px) 50vw, 130px" />
       </div>
 
       <ul className="proof" aria-label="Selected accomplishments">
@@ -240,7 +240,7 @@ export function ReadMyStripChapter() {
             <p>{r.studio.body}</p>
           </div>
           <Shot image="msScanReview" className="a" sizes={W.twoThirds} />
-          <Shot image="msColorMatch" className="b" sizes={W.third} />
+          <Shot image="msChartCheck" className="b" sizes={W.third} />
         </div>
         <LinkRow caseHref="/work/readmystrip" caseLabel="ReadMyStrip case study" links={r.links} />
       </div>
