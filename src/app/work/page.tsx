@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { caseStudies } from "@/lib/case-studies";
-import { images } from "@/lib/images";
-import { selectedWork } from "@/lib/site";
+import { images, type ImageKey } from "@/lib/images";
+import { readmystrip, selectedWork } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -19,9 +19,47 @@ const cardImage = {
   ryger: "rrStory",
   "ryger-resume": "rrFit",
   "ryger-recruiter": "ryMatch",
-  readmystrip: "msScanReview",
+  readmystrip: ["rmsScan", "rmsResults", "rmsTreatment"],
   "grocery-sidekick": "gsAlternatives",
-} as const;
+} as const satisfies Record<string, ImageKey | readonly ImageKey[]>;
+
+/* Model Studio has no case study of its own: it gets its own card under
+   ReadMyStrip, linking to its section of that case study. */
+function StudioCard() {
+  const im = images.msScanReview;
+  return (
+    <Link href="/work/readmystrip#s-studio" className="card t-rms">
+      <div className="txt">
+        <p className="kicker" style={{ marginBottom: 0 }}>{readmystrip.studio.title}</p>
+        <h3>The research and evaluation environment behind ReadMyStrip</h3>
+        <p>{readmystrip.studio.body}</p>
+        <span className="more">See Model Studio in the case study</span>
+      </div>
+      <div className="pic">
+        <Image src={im.src} alt="" fill sizes="(max-width: 1099px) 100vw, 640px" quality={85} />
+      </div>
+    </Link>
+  );
+}
+
+function CardPic({ image }: { image: ImageKey | readonly ImageKey[] }) {
+  if (typeof image !== "string") {
+    return (
+      <div className="pic phonepic phoneset">
+        {image.map((key) => {
+          const im = images[key];
+          return <Image key={key} src={im.src} alt="" width={im.width} height={im.height} sizes="(max-width: 1099px) 30vw, 200px" quality={85} />;
+        })}
+      </div>
+    );
+  }
+  const im = images[image];
+  return (
+    <div className={im.height > im.width ? "pic phonepic" : "pic"}>
+      <Image src={im.src} alt="" fill sizes="(max-width: 1099px) 100vw, 640px" quality={85} />
+    </div>
+  );
+}
 
 export default function WorkIndex() {
   return (
@@ -38,8 +76,6 @@ export default function WorkIndex() {
               <h2>{family}</h2>
               <div className="cards" style={{ "--n": Math.min(items.length, 3) } as React.CSSProperties}>
                 {items.map((c) => {
-                  const im = images[cardImage[c.slug as keyof typeof cardImage]];
-                  const isPhone = im.height > im.width;
                   return (
                     <Link key={c.slug} href={`/work/${c.slug}`} className={`card t-${c.theme}${items.length > 1 ? " stacked" : ""}`}>
                       <div className="txt">
@@ -48,12 +84,11 @@ export default function WorkIndex() {
                         <p>{c.summary[0]}</p>
                         <span className="more">Read the case study</span>
                       </div>
-                      <div className={isPhone ? "pic phonepic" : "pic"}>
-                        <Image src={im.src} alt="" fill sizes="(max-width: 1099px) 100vw, 640px" quality={85} />
-                      </div>
+                      <CardPic image={cardImage[c.slug as keyof typeof cardImage]} />
                     </Link>
                   );
                 })}
+                {family === "ReadMyStrip" && <StudioCard />}
               </div>
             </div>
           </section>
