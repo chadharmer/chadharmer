@@ -13,7 +13,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/chad-harmer-231a0531",
   title: "Chad Harmer — Product Strategy, Business Transformation, Applied AI",
   description:
-    "Fifteen years of enterprise product management, process management and business transformation, with firsthand experience conceiving, architecting and launching AI products in education, recruiting, computer vision and food intelligence.",
+    "Fifteen years of enterprise product management, process management and business transformation, and AI products taken from concept to production in education, recruiting, computer vision and food intelligence.",
 } as const;
 
 export const nav = [
@@ -27,8 +27,8 @@ export const hero = {
   name: "Chad Harmer",
   disciplines: ["Product Strategy", "Business Transformation", "Applied AI"],
   paragraphs: [
-    "I bring 15 years of enterprise product management, process management and business transformation experience together with firsthand expertise in AI innovation and product development.",
-    "My recent work spans education, career and recruiting intelligence, computer vision and personalized food intelligence. I take products from concept to production, leading product strategy, AI architecture, experimentation and delivery through AI-enabled development.",
+    "I spent 15 years in enterprise product management, process management and business transformation: finding the problems worth solving, questioning how work had always been done, and redesigning the processes and platforms people depended on.",
+    "I now bring that discipline to AI. I have taken AI products from concept to production in education, recruiting, computer vision and food intelligence, deciding what to build and why, designing the architecture, testing assumptions against evidence and owning each release. That combination is what I offer an organization turning emerging technology into practical products and business capabilities.",
   ],
 } as const;
 
@@ -36,13 +36,13 @@ export const accomplishments = [
   { value: "110K+", label: "Educational standards across 17 states" },
   { value: "425K+", label: "Products in a structured intelligence catalog" },
   { value: "74s → 19s", label: "VeraTeach lesson evaluation latency in a measured model comparison" },
-  { value: "$0", label: "AI inference cost per barcode scan" },
+  { value: "$0", label: "AI inference cost per catalog barcode scan" },
 ] as const;
 
 export const selectedWork = {
   title: "Selected work",
   intro:
-    "Five product experiences across four product families, each pairing a distinct customer need with a different application of AI.",
+    "Five products I conceived, designed and brought to production, each applying AI to a different customer need, with the decisions that shaped them.",
 } as const;
 
 export const links = {
@@ -68,6 +68,10 @@ export const links = {
 } as const;
 
 export type Link = { label: string; href: string };
+
+/* A product decision: the problem, the decision and its reasoning, and the
+   outcome or trade-off. Shown in the homepage chapter and the case study. */
+export type DecisionStory = { title: string; steps: readonly { label: string; body: string }[] };
 
 /* ------------------------------------------------------------------ */
 /*  Showcases                                                          */
@@ -129,6 +133,23 @@ export const verateach = {
       },
     ],
   },
+  decision: {
+    title: "Verification beyond technical success: passing checks did not mean the standards were right",
+    steps: [
+      {
+        label: "The problem",
+        body: "Standards imports passed their technical checks, including expected counts, package validation and database comparisons, yet some frameworks did not match the states' official documents. In Ohio math, more than half of the stored standards differed from both official versions.",
+      },
+      {
+        label: "The decision",
+        body: "Treat a passing check as a claim to test, not proof. A check that shares the importer's assumptions can only confirm them, so corrected frameworks are now verified against pinned copies of the official sources by independent checks that read only the source. \u201cMatching counts are not validation\u201d became a standing rule.",
+      },
+      {
+        label: "The outcome",
+        body: "Ohio math was corrected and the gaps found in New Jersey and Pennsylvania were repaired, each change applied with backups and my approval, then re-verified in production. Source verification is being extended framework by framework rather than assumed.",
+      },
+    ],
+  } satisfies DecisionStory,
   links: [links.verateach],
 } as const;
 
@@ -145,7 +166,7 @@ export const rygerPlatform = {
     {
       name: "Ryger Recruiter",
       tone: "recruiter" as const,
-      body: "For recruiters: discovery, requirement-level assessment, ranking and an owned talent network",
+      body: "For recruiters: candidate search, requirement-by-requirement assessment and ranked shortlists",
     },
   ],
   layer: {
@@ -176,13 +197,30 @@ export const rygerResume = {
 export const rygerRecruiter = {
   kicker: "Ryger Recruiter · For recruiters",
   title: "Candidate intelligence beyond keyword matching",
-  body: "A multi-layered matching architecture combines semantic search, deterministic processing and contextual AI reasoning. It evaluates professional experience, transferable skills and role-specific qualifications, and supports every conclusion with evidence from the candidate's career.",
+  body: "Matching combines semantic search, structured rules and contextual AI reasoning. It assesses professional experience against each of a role's requirements, is designed to recognize experience that transfers from other fields, and shows the evidence from the candidate's career behind its conclusions.",
   capabilities: [
-    { title: "Discovery and ranking", body: "Candidates found across the recruiter's own pool and the wider network, ranked on their assessment" },
-    { title: "Requirement-level assessment", body: "Each requirement marked Met, Review or Missed, with reasoning a recruiter can verify" },
+    { title: "Discovery and ranking", body: "Candidates found in the recruiter's own pool by meaning, not just keywords, and ranked on their assessment" },
+    { title: "Requirement-level assessment", body: "Each requirement marked Met, Review or Missed, with the reasoning and supporting evidence shown" },
     { title: "Explainable conclusions", body: "Strengths, gaps and evidence together; judgment stays with the recruiter" },
-    { title: "Accumulating talent intelligence", body: "Landing pages, owned candidate pools and shareable slates turn each search into a lasting asset" },
+    { title: "Reusable candidate pools", body: "Candidates from uploads and the recruiter's own landing page stay in the recruiter's pool for future roles" },
   ],
+  decision: {
+    title: "Rejecting a cheaper, more consistent design that served candidates worse",
+    steps: [
+      {
+        label: "The problem",
+        body: "Candidate assessment is the most expensive step in matching, and its verdicts varied between identical runs. I tested a simpler assessment design that was substantially cheaper and more consistent from run to run.",
+      },
+      {
+        label: "The decision",
+        body: "I shelved it. Checked against the existing system's own verdicts on a small test set, it lost a meaningful share of the judgments that credit experience transferring from another field, and its model sometimes tightened the requirements it was judging against.",
+      },
+      {
+        label: "The reasoning",
+        body: "Better cost and consistency figures are not better outcomes. The candidates most likely to be missed are the ones whose experience is described differently, and protecting them is the point of the product. The existing system remains the authority.",
+      },
+    ],
+  } satisfies DecisionStory,
   links: [links.rygerRecruiter],
 } as const;
 
@@ -199,17 +237,34 @@ export const readmystrip = {
     title: "Model Studio",
     body: "A purpose-built computer vision research environment for the product: blind labeling of real-world scans, versioned datasets, structured evaluation, and experiments comparing models and ways of representing a test pad. It turns accuracy work into a repeatable discipline.",
   },
+  decision: {
+    title: "Moving from reactive prompt fixes to controlled evaluation",
+    steps: [
+      {
+        label: "The problem",
+        body: "Early reading errors were fixed one at a time, each by adjusting the prompt for the failure in front of it. The fixes accumulated, and without an agreed reference for the right answer there was no way to tell whether a change helped overall or only moved the error somewhere else.",
+      },
+      {
+        label: "The decision",
+        body: "Stop tuning against individual failures and measure instead. Model Studio provides blind labeling, known-answer checks, frozen datasets and repeated runs, and every paid experiment has a small spending cap.",
+      },
+      {
+        label: "The outcome",
+        body: "Changes are now judged on evidence rather than a single example. A prompt fix that corrected the one strip it targeted also made readings less consistent on others, so it was not deployed. Several other promising ideas were shelved the same way.",
+      },
+    ],
+  } satisfies DecisionStory,
   links: [links.readmystripIos, links.readmystripAndroid],
 } as const;
 
 export const grocerySidekick = {
   kicker: "Grocery Sidekick · Food intelligence · iOS and Android",
   title: "Personalized food intelligence at scale",
-  body: "Grocery Sidekick checks each product against a shopper's allergens, diets and ingredient preferences, shows the label evidence behind every finding and recommends comparable alternatives that meet all of their criteria. AI creates the intelligence upstream, so barcode scans need no recurring inference.",
+  body: "Grocery Sidekick checks each product against a shopper's allergens, diets and ingredient preferences, shows the label evidence behind every finding and recommends comparable alternatives that meet all of their criteria. AI creates the intelligence upstream, so scanning a catalog barcode needs no recurring inference.",
   stats: [
     { value: "425K+", label: "Products in the structured intelligence catalog" },
     { value: "$114", label: "AI classification cost for 303,870 product groups" },
-    { value: "$0", label: "AI inference cost per barcode scan" },
+    { value: "$0", label: "AI inference cost per catalog barcode scan" },
   ],
   pipeline: [
     {
@@ -225,9 +280,26 @@ export const grocerySidekick = {
     {
       step: "3 · In the app",
       title: "Deliver without inference",
-      body: "The catalog ships on the device with answers precomputed, so barcode scans are immediate and work without a connection.",
+      body: "The catalog ships on the device with answers precomputed, so catalog barcode scans are immediate and work without a connection.",
     },
   ],
+  decision: {
+    title: "Rethinking the economics: build the intelligence once instead of inferring it on every scan",
+    steps: [
+      {
+        label: "The problem",
+        body: "The obvious design called a model each time a shopper scanned a product. Cost would grow with every scan, answers would depend on a connection in the store, and the same product could be judged differently from one scan to the next.",
+      },
+      {
+        label: "The decision",
+        body: "Treat inference as an operating cost to design, not a default. Large models do the difficult judgment once, offline, and quality is paid for before release, so the app can serve the same validated answer every time.",
+      },
+      {
+        label: "The trade-off",
+        body: "Instant answers that work offline, at no inference cost per catalog barcode scan. In exchange, coverage is defined by the catalog, and catalog updates ship as validated releases. Products outside it use separate fallbacks.",
+      },
+    ],
+  } satisfies DecisionStory,
   links: [links.grocerySidekickIos, links.grocerySidekickAndroid],
 } as const;
 
@@ -236,20 +308,40 @@ export const grocerySidekick = {
 /* ------------------------------------------------------------------ */
 
 export const approach = {
-  title: "AI-enabled innovation and execution",
+  title: "How I lead AI-enabled product development",
   intro:
-    "I use AI across the whole product lifecycle, not only inside products. The experience applies directly to organizations pursuing AI adoption, enablement and transformation: what AI can accelerate, where human direction matters, and how to make the results dependable.",
-  stages: [
-    { stage: "Envision", title: "Identify opportunities", body: "AI-assisted market and domain research to find underserved needs and shape strategy." },
-    { stage: "Explore", title: "Compare approaches", body: "Investigate hard problems and evaluate alternative architectures before committing." },
-    { stage: "Prototype", title: "Iterate quickly", body: "Working prototypes, refined against real usage and close reading of customer behavior." },
-    { stage: "Build", title: "Direct AI agents", body: "Specialized agents for research, architecture, implementation, testing, code review and production verification, under my direction." },
-    { stage: "Scale", title: "Reusable foundations", body: "Shared intelligence layers, unified AI execution and repeatable workflows." },
-    { stage: "Optimize", title: "Evaluate and improve", body: "Repeatable evaluation and controlled model migration for quality, speed and cost." },
-  ],
-  principles: [
-    { title: "Human direction", body: "I own product, architecture, model and cost decisions." },
-    { title: "Independent evaluation", body: "Results are verified, not assumed." },
+    "AI agents carry out much of the implementation across my products. These operating practices keep that work accountable and dependable. Each is written into the products' own operating rules and applied in practice.",
+  practices: [
+    {
+      title: "Human ownership and accountability",
+      body: "Product direction, architecture decisions and production release authority stay with me.",
+      example: "Agents may merge low-risk work such as tests and documentation. Production releases, security changes, data migrations and new costs wait for my approval.",
+    },
+    {
+      title: "Independent evaluation and challenge",
+      body: "A separate agent or evaluation challenges the assumptions behind a change, not only its code, before it ships.",
+      example: "Independent reviews have caught defects before deployment and have revised or reversed recommendations made by the agent that did the work.",
+    },
+    {
+      title: "Evidence before adoption",
+      body: "A change is adopted when it beats the current version on a fixed test set without new errors, not because its explanation is persuasive.",
+      example: "A VeraTeach model upgrade was held back on one workflow after a blind comparison judged its output worse and slower, and an answer checker that cost more without doing better was not adopted.",
+    },
+    {
+      title: "Controlled autonomy",
+      body: "Agents work within explicit boundaries: permission rules, approved budgets, guarded deployments and named approval points.",
+      example: "Paid test runs stop at a set dollar cap, deployments go through guard scripts, and agents may not raise a spending limit or deploy to production on their own.",
+    },
+    {
+      title: "Reversible change",
+      body: "Risky changes ship in shadow mode or behind a switch, and each release records how to return to the previous version.",
+      example: "Ryger's resume grounding check ran in shadow mode, logging what it would remove, before enforcement was switched on. Each VeraTeach AI workflow can be rolled back to its previous model on its own.",
+    },
+    {
+      title: "Continuous improvement",
+      body: "When something fails, the fix includes a durable safeguard: a preflight check, a guard script or a written operating rule.",
+      example: "A deployment from the wrong branch led to a preflight check and a deploy guard. When automated test runs used a month of hosted compute in days, local-first testing became a standing rule.",
+    },
   ],
 } as const;
 
@@ -261,8 +353,8 @@ export const perspective = {
       body: "VeraTeach asks the model to commit to a student-grounded entry point before writing, which proved more dependable than instructions alone.",
     },
     {
-      title: "Apply AI where it creates durable value.",
-      body: "Grocery Sidekick uses large models once, upstream, and serves the result at no inference cost per barcode scan. Architecture shapes long-term economics.",
+      title: "Where a model runs matters as much as which model it is.",
+      body: "Grocery Sidekick uses large models once, upstream, and serves the result at no inference cost per catalog barcode scan. Architecture shapes long-term economics.",
     },
     {
       title: "Representation can matter as much as the model.",

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Decision } from "./Decision";
 import { GsPipeline, RygerPlatform, VtPhilosophy } from "./Diagrams";
 import { Shot } from "./Shot";
 import {
@@ -132,6 +133,7 @@ export function VeraTeachChapter() {
         <Shot image="vtLesson" browser sizes={W.full} />
         <Caps items={v.capabilities} />
         <VtPhilosophy />
+        <Decision d={v.decision} />
         <LinkRow caseHref="/work/verateach" caseLabel="VeraTeach case study" links={v.links} />
       </div>
     </section>
@@ -173,6 +175,7 @@ export function RygerChapters() {
           </ChapterHead>
           <Shot image="ryMatch" browser sizes={W.full} />
           <Caps items={rygerRecruiter.capabilities} />
+          <Decision d={rygerRecruiter.decision} />
           <LinkRow caseHref="/work/ryger-recruiter" caseLabel="Ryger Recruiter case study" links={rygerRecruiter.links} />
         </div>
       </section>
@@ -210,6 +213,7 @@ export function ReadMyStripChapter() {
           </div>
           <Shot image="msScanReview" browser sizes={W.full} />
         </div>
+        <Decision d={r.decision} />
         <LinkRow caseHref="/work/readmystrip" caseLabel="ReadMyStrip case study" links={r.links} />
       </div>
     </section>
@@ -240,6 +244,7 @@ export function GrocerySidekickChapter() {
           </ul>
         </div>
         <GsPipeline />
+        <Decision d={g.decision} />
         <LinkRow caseHref="/work/grocery-sidekick" caseLabel="Grocery Sidekick case study" links={g.links} />
       </div>
     </section>
@@ -254,19 +259,15 @@ export function Approach() {
           <h2 id="approach-title">{approach.title}</h2>
           <p>{approach.intro}</p>
         </div>
-        <ol className="cycle">
-          {approach.stages.map((s) => (
-            <li key={s.stage}>
-              <p className="n">{s.stage}</p>
-              <b>{s.title}</b>
-              <span>{s.body}</span>
-            </li>
-          ))}
-        </ol>
-        <ul className="principles">
-          {approach.principles.map((p) => (
+        <ul className="practices">
+          {approach.practices.map((p) => (
             <li key={p.title}>
-              <b>{p.title}:</b> {p.body}
+              <b>{p.title}</b>
+              <span>{p.body}</span>
+              <p className="ex">
+                <i>In practice</i>
+                {p.example}
+              </p>
             </li>
           ))}
         </ul>

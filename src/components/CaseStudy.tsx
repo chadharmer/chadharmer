@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { caseOrder, caseStudyBySlug, type CaseStudy, type Diagram, type Figure, type Section } from "@/lib/case-studies";
+import { Decision } from "./Decision";
 import { GsPipeline, RygerPlatform, VtPhilosophy } from "./Diagrams";
 import { Shot } from "./Shot";
 import { images, type ImageKey } from "@/lib/images";
@@ -97,6 +98,7 @@ function SectionView({ s }: { s: Section }) {
           </div>
         )}
         {s.diagram && <DiagramView diagram={s.diagram} />}
+        {s.decision && <Decision d={s.decision} heading={false} />}
         {s.stats && (
           <ul className="stats" style={{ "--n": s.stats.length } as React.CSSProperties}>
             {s.stats.map((st) => (

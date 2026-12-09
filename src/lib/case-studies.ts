@@ -9,7 +9,7 @@
  */
 
 import type { ImageKey } from "./images";
-import { links, type Link } from "./site";
+import { grocerySidekick, links, readmystrip, rygerRecruiter, verateach, type DecisionStory, type Link } from "./site";
 
 export type Theme = "vt" | "rp" | "rr" | "ry" | "rms" | "gs";
 
@@ -30,6 +30,8 @@ export type Section = {
   stats?: { value: string; label: string }[];
   figure?: Figure;
   diagram?: Diagram;
+  /* A product decision: problem, decision and outcome. */
+  decision?: DecisionStory;
 };
 
 export type CaseStudy = {
@@ -126,6 +128,12 @@ export const caseStudies: CaseStudy[] = [
           "Each suggestion arrives with its code, framework and the reason it matches, and the teacher keeps the ones that apply. Building the corpus directly from state publications also removed the need for a commercial standards license.",
         ],
         figure: { kind: "wide", image: "vtStandards" },
+      },
+      {
+        id: "decision",
+        eyebrow: "Product decision",
+        title: verateach.decision.title,
+        decision: verateach.decision,
       },
       {
         id: "correctness",
@@ -298,13 +306,14 @@ export const caseStudies: CaseStudy[] = [
     kicker: "Ryger Recruiter · For recruiters · Web",
     title: "Candidate intelligence beyond keyword matching",
     summary: [
-      "Ryger Recruiter helps recruiters discover, assess and rank candidates on the substance of their experience. A multi-layered matching architecture combines semantic search, deterministic processing and contextual AI reasoning.",
-      "It evaluates professional experience, transferable skills and role-specific qualifications, and supports every conclusion with evidence from the candidate's career.",
+      "Ryger Recruiter helps recruiters discover, assess and rank candidates on the substance of their experience. Matching combines semantic search, structured rules and contextual AI reasoning.",
+      "It assesses professional experience against each of a role's requirements, is designed to recognize experience that transfers from other fields, and shows the evidence from the candidate's career behind its conclusions.",
+      "Ryger Recruiter is built and running in production. It is early-stage: its matching has not yet been validated with recruiting teams at scale.",
     ],
     facts: [
       { label: "Role", value: role },
       { label: "Platform", value: "Web, on the shared Ryger platform" },
-      { label: "Core technology", value: "Semantic search, deterministic processing, contextual AI reasoning" },
+      { label: "Core technology", value: "Semantic search, structured rules, contextual AI reasoning" },
     ],
     links: [links.rygerRecruiter],
     hero: { kind: "wide", image: "ryMatch" },
@@ -319,12 +328,12 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         id: "matching",
-        eyebrow: "Multi-layered matching",
+        eyebrow: "Matching",
         title: "Three complementary capabilities",
         points: [
-          { title: "Semantic search", body: "Finds people whose background fits the role even when their words differ from the posting, across the recruiter's own pool and the wider network." },
-          { title: "Deterministic processing", body: "Consistent, auditable rules for structure, requirements and ranking." },
-          { title: "Contextual AI reasoning", body: "Weighs each qualification against what the person actually did, including experience that transfers from other fields." },
+          { title: "Semantic search", body: "Finds people in the recruiter's pool whose background fits the role even when their words differ from the posting." },
+          { title: "Structured rules", body: "Consistent, auditable rules for requirements and ranking." },
+          { title: "Contextual AI reasoning", body: "Weighs each qualification against what the person actually did, and is designed to recognize experience that transfers from other fields." },
         ],
       },
       {
@@ -332,16 +341,22 @@ export const caseStudies: CaseStudy[] = [
         eyebrow: "Requirement-level assessment",
         title: "Explainable conclusions, backed by evidence",
         body: [
-          "Each requirement is marked Met, Review or Missed, with the reasoning and the evidence from the candidate's career. Conclusions must cite evidence that exists in the candidate's record. Strengths, gaps and supporting evidence are presented together, so judgment stays with the recruiter.",
+          "Each requirement is marked Met, Review or Missed, with the reasoning and the evidence from the candidate's career. The assessment is designed to ground each conclusion in the candidate's own record, and strengths, gaps and supporting evidence are presented together, so judgment stays with the recruiter.",
         ],
         figure: { kind: "aside", image: "ryReview", caption: "A requirement marked Review, with its reasoning and evidence." },
       },
       {
+        id: "decision",
+        eyebrow: "Product decision",
+        title: rygerRecruiter.decision.title,
+        decision: rygerRecruiter.decision,
+      },
+      {
         id: "network",
-        eyebrow: "Talent intelligence",
-        title: "Intelligence that accumulates with every search",
+        eyebrow: "Candidate pools",
+        title: "Candidates who stay with the recruiter between roles",
         body: [
-          "Recruiters own their talent relationships. Branded landing pages invite candidates into a recruiter's network, owned candidate pools persist between roles, and shareable slates present a shortlist with its evidence. Each search adds to an asset the recruiter keeps.",
+          "Recruiters keep their own candidate relationships. A branded landing page invites candidates to apply, and candidates from uploads and the landing page stay in the recruiter's own pool, ready to be considered for future roles.",
         ],
         figure: { kind: "wide", image: "ryLanding", caption: "A recruiter's landing page, shown with demo data." },
       },
@@ -358,7 +373,7 @@ export const caseStudies: CaseStudy[] = [
     seo: {
       title: "Ryger Recruiter — Case Study",
       description:
-        "Candidate intelligence beyond keyword matching: semantic search, deterministic processing and contextual AI reasoning, with requirement-level conclusions backed by evidence.",
+        "Candidate intelligence beyond keyword matching: semantic search, structured rules and contextual AI reasoning, with requirement-level conclusions shown with their evidence.",
     },
   },
 
@@ -415,6 +430,12 @@ export const caseStudies: CaseStudy[] = [
         figure: { kind: "pair", images: ["msScanReview", "msChartCheck"], caption: "Model Studio, shown with its demo dataset." },
       },
       {
+        id: "decision",
+        eyebrow: "Product decision",
+        title: readmystrip.decision.title,
+        decision: readmystrip.decision,
+      },
+      {
         id: "research",
         eyebrow: "Research findings",
         title: "Representation and capture design set the ceiling",
@@ -454,7 +475,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Personalized food intelligence at scale",
     summary: [
       "Grocery Sidekick checks each product against a shopper's allergens, diets and ingredient preferences, shows the label evidence behind every finding, explains ingredients in plain language and recommends comparable alternatives that meet all of their criteria.",
-      "The architecture is the accomplishment. AI is applied upstream to create reusable intelligence across the whole catalog; that intelligence is structured and validated; and the app delivers it directly, with no inference needed for a barcode scan.",
+      "The architecture is the accomplishment. AI is applied upstream to create reusable intelligence across the whole catalog; that intelligence is structured and validated; and the app delivers it directly, with no inference needed for a catalog barcode scan.",
     ],
     facts: [
       { label: "Role", value: role },
@@ -482,12 +503,18 @@ export const caseStudies: CaseStudy[] = [
         stats: [
           { value: "425K+", label: "Products in the structured intelligence catalog" },
           { value: "$114", label: "AI classification cost for 303,870 product groups" },
-          { value: "$0", label: "AI inference cost per barcode scan" },
+          { value: "$0", label: "AI inference cost per catalog barcode scan" },
         ],
         diagram: "gs-pipeline",
         body: [
-          "Instead of calling a model each time a shopper scans, Grocery Sidekick uses large models once, offline, across the whole catalog. The results are structured, versioned and validated, then shipped inside the app with every answer precomputed. Barcode scans are immediate, work without a connection and carry no inference cost. Photo identification of products without a barcode is a separate workflow.",
+          "Instead of calling a model each time a shopper scans, Grocery Sidekick uses large models once, offline, across the whole catalog. The results are structured, versioned and validated, then shipped inside the app with every answer precomputed. Scans of catalog barcodes are immediate, work without a connection and carry no inference cost. Products outside the catalog, and photo identification of products without a barcode, are handled by separate fallback workflows.",
         ],
+      },
+      {
+        id: "decision",
+        eyebrow: "Product decision",
+        title: grocerySidekick.decision.title,
+        decision: grocerySidekick.decision,
       },
       {
         id: "classification",
@@ -528,7 +555,7 @@ export const caseStudies: CaseStudy[] = [
     seo: {
       title: "Grocery Sidekick — Case Study",
       description:
-        "Personalized food intelligence at scale: 425K+ products classified upstream with AI for $114, validated, and delivered on-device with no inference cost per barcode scan.",
+        "Personalized food intelligence at scale: 425K+ products classified upstream with AI for $114, validated, and delivered on-device with no inference cost per catalog barcode scan.",
     },
   },
 ];

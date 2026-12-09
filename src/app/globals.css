@@ -154,6 +154,16 @@ figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
 .caps b, .feat b { display: block; font-size: 15.5px; margin-bottom: 3px; color: var(--accent); }
 .caps span, .feat span { display: block; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
 
+/* Product decisions (homepage chapters and case studies) */
+.decision { margin-top: clamp(32px, 4vw, 48px); padding: clamp(20px, 2.4vw, 28px); border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.decision.plain { margin-top: clamp(20px, 3vw, 32px); }
+.decision .dlabel { font-size: 12.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+.decision h4 { font-size: clamp(20px, 2vw, 24px); font-weight: 800; letter-spacing: -0.015em; line-height: 1.2; max-width: 36em; }
+.decision dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 32px; margin: 18px 0 0; }
+.decision.plain dl { margin-top: 0; }
+.decision dt { font-size: 14px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+.decision dd { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
+
 /* VeraTeach */
 
 .p2a { margin-top: clamp(36px, 4vw, 52px); padding-top: clamp(28px, 3vw, 36px); border-top: 1px solid var(--line); }
@@ -223,14 +233,13 @@ a.prod:hover { filter: brightness(1.12); }
 .ophead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(20px, 4vw, 56px); align-items: end; margin-bottom: 28px; }
 .ophead h2 { font-size: clamp(28px, 3.2vw, 40px); font-weight: 800; }
 .ophead p { font-size: 17px; color: var(--muted); }
-.cycle { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; counter-reset: stage; }
-.cycle li { list-style: none; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; counter-increment: stage; }
-.cycle .n { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #3d4048; margin-bottom: 6px; display: flex; gap: 8px; align-items: center; }
-.cycle .n::before { content: counter(stage); width: 22px; height: 22px; border-radius: 50%; background: #121316; color: #fff; display: inline-grid; place-items: center; font-size: 12px; letter-spacing: 0; }
-.cycle b { display: block; font-size: 17.5px; margin-bottom: 4px; letter-spacing: -0.01em; }
-.cycle span { font-size: 15px; line-height: 1.5; color: var(--muted); display: block; }
-.principles { margin-top: 18px; font-size: 15.5px; display: flex; flex-wrap: wrap; gap: 8px 28px; }
-.principles li { list-style: none; }
+.practices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.practices li { list-style: none; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; }
+.practices b { display: block; font-size: 17.5px; margin-bottom: 4px; letter-spacing: -0.01em; }
+.practices span { font-size: 15px; line-height: 1.5; color: var(--muted); display: block; }
+.practices .ex { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; color: var(--muted); margin-top: auto; }
+.practices li > span { margin-bottom: 12px; }
+.practices .ex i { display: block; font-style: normal; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #3d4048; margin-bottom: 3px; }
 
 /* Perspective */
 .insg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 26px; }
@@ -315,13 +324,14 @@ a.prod:hover { filter: brightness(1.12); }
   .proof li:nth-child(3) { padding-left: 0; border-left: 0; }
   .caps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pmap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cycle { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .practices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .insg { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card { grid-template-columns: minmax(0, 1fr); }
   .card .pic { min-height: 0; aspect-ratio: 1.7; }
   .found li { grid-template-columns: minmax(0, 1fr); }
   .found .stat { text-align: left; max-width: none; }
+  .decision dl { grid-template-columns: minmax(0, 1fr); gap: 14px; }
 }
 
 /* ================= phone ================= */
@@ -335,7 +345,7 @@ a.prod:hover { filter: brightness(1.12); }
   .proof li { padding: 0 !important; border: 0 !important; }
   .proof .v { white-space: normal; font-size: 27px; }
   .sectionhead, .chead, .ophead, .ms .label, .contact .row, .csec .head, .csec .withaside { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .caps, .pmap, .found, .prods, .pipe, .cycle, .points, .facts, .fig-pair { grid-template-columns: minmax(0, 1fr); }
+  .caps, .pmap, .found, .prods, .pipe, .practices, .points, .facts, .fig-pair { grid-template-columns: minmax(0, 1fr); }
   .caps { gap: 14px; }
   .pmap .pr { min-height: 0; }
   .found li { grid-template-columns: minmax(0, 1fr); }
