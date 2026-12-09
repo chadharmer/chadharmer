@@ -28,7 +28,7 @@ export const hero = {
   disciplines: ["Product Strategy", "Business Transformation", "Applied AI"],
   paragraphs: [
     "I spent 15 years in enterprise product management, process management and business transformation: finding the problems worth solving, questioning how work had always been done, and redesigning the processes and platforms people depended on.",
-    "I now bring that discipline to AI. I have taken AI products from concept to production in education, recruiting, computer vision and food intelligence, deciding what to build and why, designing the architecture, testing assumptions against evidence and owning each release. That combination is what I offer an organization turning emerging technology into practical products and business capabilities.",
+    "I now bring that discipline to AI. I have taken AI products from concept to production in education, recruiting, computer vision and food intelligence, deciding what to build and why, designing the architecture, testing assumptions against evidence and owning each release.",
   ],
 } as const;
 
@@ -134,19 +134,19 @@ export const verateach = {
     ],
   },
   decision: {
-    title: "Verification beyond technical success: passing checks did not mean the standards were right",
+    title: "Redefining quality: a standard can pass every technical check and still be wrong",
     steps: [
       {
         label: "The problem",
-        body: "Standards imports passed their technical checks, including expected counts, package validation and database comparisons, yet some frameworks did not match the states' official documents. In Ohio math, more than half of the stored standards differed from both official versions.",
+        body: "Standards imports passed their technical checks, from expected counts to package validation, yet some did not say what the state actually published. In Ohio math, more than half of the stored standards differed from the official documents.",
       },
       {
-        label: "The decision",
-        body: "Treat a passing check as a claim to test, not proof. A check that shares the importer's assumptions can only confirm them, so corrected frameworks are now verified against pinned copies of the official sources by independent checks that read only the source. \u201cMatching counts are not validation\u201d became a standing rule.",
+        label: "The insight",
+        body: "For a teacher, quality means fidelity to the state's own words, not a clean build. A check built on the importer's assumptions can only confirm them, so quality was redefined as agreement with the authoritative source, checked independently.",
       },
       {
-        label: "The outcome",
-        body: "Ohio math was corrected and the gaps found in New Jersey and Pennsylvania were repaired, each change applied with backups and my approval, then re-verified in production. Source verification is being extended framework by framework rather than assumed.",
+        label: "The result",
+        body: "Ohio math was corrected and the gaps in New Jersey and Pennsylvania repaired. Corrected frameworks are verified directly against the states' official documents, and \u201cmatching counts are not validation\u201d became a standing rule for the corpus.",
       },
     ],
   } satisfies DecisionStory,
@@ -205,19 +205,19 @@ export const rygerRecruiter = {
     { title: "Reusable candidate pools", body: "Candidates from uploads and the recruiter's own landing page stay in the recruiter's pool for future roles" },
   ],
   decision: {
-    title: "Rejecting a cheaper, more consistent design that served candidates worse",
+    title: "Choosing customer value over a better-looking metric",
     steps: [
       {
-        label: "The problem",
-        body: "Candidate assessment is the most expensive step in matching, and its verdicts varied between identical runs. I tested a simpler assessment design that was substantially cheaper and more consistent from run to run.",
+        label: "The experiment",
+        body: "An alternative assessment design looked like a clear win. On a test set of 73 requirement assessments, run-to-run variability fell from 21.9% to 8.2%, and estimated inference cost fell from $0.0129 to about $0.005 per candidate.",
+      },
+      {
+        label: "The catch",
+        body: "It kept only 21 of 28 protected transferable-experience judgments, the cases where experience from another field meets the requirement. The existing approach kept all 28.",
       },
       {
         label: "The decision",
-        body: "I shelved it. Checked against the existing system's own verdicts on a small test set, it lost a meaningful share of the judgments that credit experience transferring from another field, and its model sometimes tightened the requirements it was judging against.",
-      },
-      {
-        label: "The reasoning",
-        body: "Better cost and consistency figures are not better outcomes. The candidates most likely to be missed are the ones whose experience is described differently, and protecting them is the point of the product. The existing system remains the authority.",
+        body: "I kept the existing approach. Recognizing transferable experience is why Ryger exists, and a cheaper, steadier score that misses those candidates would be a worse product.",
       },
     ],
   } satisfies DecisionStory,
@@ -238,19 +238,19 @@ export const readmystrip = {
     body: "A purpose-built computer vision research environment for the product: blind labeling of real-world scans, versioned datasets, structured evaluation, and experiments comparing models and ways of representing a test pad. It turns accuracy work into a repeatable discipline.",
   },
   decision: {
-    title: "Moving from reactive prompt fixes to controlled evaluation",
+    title: "Building the research tool the problem needed",
     steps: [
       {
         label: "The problem",
-        body: "Early reading errors were fixed one at a time, each by adjusting the prompt for the failure in front of it. The fixes accumulated, and without an agreed reference for the right answer there was no way to tell whether a change helped overall or only moved the error somewhere else.",
+        body: "Reading a strip from a phone photo has no answer key. Early errors were fixed one prompt adjustment at a time, which made it impossible to tell whether a change improved the product or only moved the error somewhere else.",
       },
       {
         label: "The decision",
-        body: "Stop tuning against individual failures and measure instead. Model Studio provides blind labeling, known-answer checks, frozen datasets and repeated runs, and every paid experiment has a small spending cap.",
+        body: "Build the missing instrument. Model Studio turned each question about reading quality into a controlled experiment instead of a judgment call.",
       },
       {
-        label: "The outcome",
-        body: "Changes are now judged on evidence rather than a single example. A prompt fix that corrected the one strip it targeted also made readings less consistent on others, so it was not deployed. Several other promising ideas were shelved the same way.",
+        label: "The result",
+        body: "It showed that how a pad is presented and photographed matters as much as which model reads it, which pointed the work toward capture design. It also kept a tempting prompt fix from shipping when it helped one strip and made others less consistent.",
       },
     ],
   } satisfies DecisionStory,
@@ -292,11 +292,11 @@ export const grocerySidekick = {
       },
       {
         label: "The decision",
-        body: "Treat inference as an operating cost to design, not a default. Large models do the difficult judgment once, offline, and quality is paid for before release, so the app can serve the same validated answer every time.",
+        body: "Treat inference as a design choice, not a default. Large models do the difficult judgment once, across the whole catalog, and the app serves the same validated answer every time.",
       },
       {
-        label: "The trade-off",
-        body: "Instant answers that work offline, at no inference cost per catalog barcode scan. In exchange, coverage is defined by the catalog, and catalog updates ship as validated releases. Products outside it use separate fallbacks.",
+        label: "The result",
+        body: "Answers are instant, work offline and carry no inference cost per catalog barcode scan, across 425K+ products classified for $114. The product's economics no longer depend on how often shoppers scan.",
       },
     ],
   } satisfies DecisionStory,
@@ -310,37 +310,37 @@ export const grocerySidekick = {
 export const approach = {
   title: "How I lead AI-enabled product development",
   intro:
-    "AI agents carry out much of the implementation across my products. These operating practices keep that work accountable and dependable. Each is written into the products' own operating rules and applied in practice.",
+    "AI agents carry out much of the implementation across my products, which lets me move from idea to production quickly. I set the direction and the standard, and these practices keep both in my hands.",
   practices: [
     {
       title: "Human ownership and accountability",
-      body: "Product direction, architecture decisions and production release authority stay with me.",
+      body: "Product direction, architecture decisions and production releases stay with me.",
       example: "Agents may merge low-risk work such as tests and documentation. Production releases, security changes, data migrations and new costs wait for my approval.",
     },
     {
       title: "Independent evaluation and challenge",
-      body: "A separate agent or evaluation challenges the assumptions behind a change, not only its code, before it ships.",
-      example: "Independent reviews have caught defects before deployment and have revised or reversed recommendations made by the agent that did the work.",
+      body: "A separate agent or evaluation challenges the assumptions behind a change, not only its code.",
+      example: "Independent reviews have caught defects before release and changed recommendations made by the agent that did the work.",
     },
     {
       title: "Evidence before adoption",
-      body: "A change is adopted when it beats the current version on a fixed test set without new errors, not because its explanation is persuasive.",
-      example: "A VeraTeach model upgrade was held back on one workflow after a blind comparison judged its output worse and slower, and an answer checker that cost more without doing better was not adopted.",
+      body: "A change is adopted because it wins on a fixed test set, not because its explanation is persuasive.",
+      example: "Model upgrades ship workflow by workflow, where they win. VeraTeach's lesson evaluation became nearly four times faster, while one workflow kept its previous model when the new one fell short.",
     },
     {
       title: "Controlled autonomy",
-      body: "Agents work within explicit boundaries: permission rules, approved budgets, guarded deployments and named approval points.",
-      example: "Paid test runs stop at a set dollar cap, deployments go through guard scripts, and agents may not raise a spending limit or deploy to production on their own.",
+      body: "Agents work with real autonomy inside clear boundaries: permissions, budgets, deployment guards and approval points.",
+      example: "Paid experiments run against a set dollar cap, so ideas are cheap to test. A ReadMyStrip orientation idea was settled in four calls for three cents.",
     },
     {
       title: "Reversible change",
-      body: "Risky changes ship in shadow mode or behind a switch, and each release records how to return to the previous version.",
-      example: "Ryger's resume grounding check ran in shadow mode, logging what it would remove, before enforcement was switched on. Each VeraTeach AI workflow can be rolled back to its previous model on its own.",
+      body: "New capabilities can ship early because each can be switched off or rolled back.",
+      example: "Ryger's resume grounding check ran in shadow mode, logging what it would remove, before enforcement was switched on. Each VeraTeach AI workflow can return to its previous model on its own.",
     },
     {
       title: "Continuous improvement",
-      body: "When something fails, the fix includes a durable safeguard: a preflight check, a guard script or a written operating rule.",
-      example: "A deployment from the wrong branch led to a preflight check and a deploy guard. When automated test runs used a month of hosted compute in days, local-first testing became a standing rule.",
+      body: "A recurring problem becomes a lasting improvement to the product or the process.",
+      example: "When ReadMyStrip customers photographed the strip instead of its chart, the app learned to recognize the mistake and show what to photograph instead.",
     },
   ],
 } as const;

@@ -446,11 +446,11 @@ export const caseStudies: CaseStudy[] = [
       {
         id: "responsiveness",
         eyebrow: "Responding to customer behavior",
-        title: "Recognizing unexpected behavior and responding quickly",
+        title: "Guidance isn't a guardrail. Activity isn't success.",
         body: [
           "Setup data showed that about a third of chart-setup attempts failed because customers photographed the test strip instead of the reference chart, sometimes several times in a row. The root cause was traced across the whole setup journey, from onboarding to capture guidance.",
           "The product now recognizes when a chart photo contains no chart and explains, with a visual example, what to photograph instead. Guidance throughout setup shows the difference between the chart and the strip, and a scan without a saved chart leads to chart setup rather than a retake loop.",
-          "The same review changed when the app asks for a rating: from a count of scans to successful testing across several days, just after a result, in a visit without problems.",
+          "The same review changed when the app asks for a rating: from a count of scans to successful testing across several days, just after a result, in a visit without problems. Instructions alone don't prevent a mistake the product can recognize, and use alone doesn't mean a customer is being served well.",
         ],
       },
     ],
