@@ -167,7 +167,7 @@ export const caseStudies: CaseStudy[] = [
       body: "Requiring the model to commit to a student-grounded entry point before writing the lesson proved more dependable than refining the wording of an instruction. The same pattern runs through the product: the philosophy lives in schemas, checks and precedence rules that hold for every lesson.",
     },
     seo: {
-      title: "VeraTeach — Case Study",
+      title: "VeraTeach | Case Study",
       description:
         "An intelligent instructional workspace for K–12 teachers: standards-grounded RAG across 17 states, an instructional philosophy translated into AI architecture, and a unified AI execution layer.",
     },
@@ -216,7 +216,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     seo: {
-      title: "Ryger — Platform",
+      title: "Ryger | Platform",
       description:
         "Ryger Resume and Ryger Recruiter: two distinct products built on one shared career intelligence platform.",
     },
@@ -297,7 +297,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     seo: {
-      title: "Ryger Resume — Case Study",
+      title: "Ryger Resume | Case Study",
       description:
         "Personalized career intelligence: a structured, reusable understanding of a person's career, applied to job-fit analysis and tailored resumes grounded in real experience.",
     },
@@ -376,7 +376,7 @@ export const caseStudies: CaseStudy[] = [
       title: rygerRecruiter.goal,
     },
     seo: {
-      title: "Ryger Recruiter — Case Study",
+      title: "Ryger Recruiter | Case Study",
       description:
         "Candidate intelligence beyond keyword matching: semantic search, structured rules and contextual AI reasoning, with requirement-level conclusions shown with their evidence.",
     },
@@ -469,7 +469,7 @@ export const caseStudies: CaseStudy[] = [
       body: `${readmystrip.lessons.body} ${readmystrip.lessons.personal}`,
     },
     seo: {
-      title: "ReadMyStrip — Case Study",
+      title: "ReadMyStrip | Case Study",
       description:
         "Manufacturer-independent test strip reading with computer vision: multimodal AI perception, deterministic validation, real-world capture design and a dedicated research environment.",
     },
@@ -560,7 +560,7 @@ export const caseStudies: CaseStudy[] = [
       body: "Running large models once, upstream, and serving the result deterministically gave the product scale, speed, offline reliability and sustainable unit economics at the same time.",
     },
     seo: {
-      title: "Grocery Sidekick — Case Study",
+      title: "Grocery Sidekick | Case Study",
       description:
         "Personalized food intelligence at scale: 425K+ products classified upstream with AI for $114, validated, and delivered on-device with no inference cost per catalog barcode scan.",
     },

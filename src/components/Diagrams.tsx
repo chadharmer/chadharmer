@@ -36,12 +36,6 @@ export function VtPhilosophy({ withIntro = true }: { withIntro?: boolean }) {
               <b>{f.title}</b>
               <span>{f.body}</span>
             </div>
-            {"stat" in f && f.stat && (
-              <div className="stat">
-                <strong>{f.stat.value}</strong>
-                <small>{f.stat.label}</small>
-              </div>
-            )}
           </li>
         ))}
       </ul>

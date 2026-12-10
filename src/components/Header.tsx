@@ -25,7 +25,7 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className={item.label === "Approach" || item.label === "Perspective" ? "optional" : undefined}
+              className={item.label === "Approach" ? "optional" : undefined}
             >
               {item.label}
             </Link>

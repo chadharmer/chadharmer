@@ -11,7 +11,7 @@ export const site = {
   url: "https://chadharmer.com",
   email: "chadharmer@mac.com",
   linkedin: "https://www.linkedin.com/in/chad-harmer-231a0531",
-  title: "Chad Harmer — Product Strategy, Business Transformation, Applied AI",
+  title: "Chad Harmer | Product Strategy, Business Transformation, Applied AI",
   description:
     "Fifteen years of enterprise product management, process management and business transformation, and AI products taken from concept to production in education, recruiting, computer vision and food intelligence.",
 } as const;
@@ -19,7 +19,6 @@ export const site = {
 export const nav = [
   { label: "Work", href: "/#work" },
   { label: "Approach", href: "/#approach" },
-  { label: "Perspective", href: "/#perspective" },
   { label: "Contact", href: "/#contact" },
 ] as const;
 
@@ -96,6 +95,9 @@ export type DecisionStory = {
   label?: string;
   lead?: { title: string; body: readonly string[] };
   note?: string;
+  /* The figures behind the decision, shown where they can be scanned. "key"
+     marks the figure that decided it. */
+  stats?: readonly { value: string; label: string; key?: boolean }[];
 };
 
 /* Customer discovery and product evolution: what customers revealed and how
@@ -118,7 +120,12 @@ export type EvolutionStory = {
 };
 /* One of several stories in a chapter: the card shows the title and what
    was accomplished; opening it shows the story. */
-export type Story = EvolutionStory & { title: string; summary: string };
+export type Story = EvolutionStory & {
+  title: string;
+  summary: string;
+  /* One figure shown on the closed card, so the result is visible without opening it. */
+  highlight?: { value: string; label: string };
+};
 export const evolutionTitle = "Customer Discovery and Product Evolution";
 
 /* ------------------------------------------------------------------ */
@@ -179,10 +186,6 @@ export const verateach = {
       {
         title: "Unified AI execution architecture",
         body: "Every workflow on one execution layer, with per-workflow model routing, observability and rollback.",
-        stat: {
-          value: "94%",
-          label: "lower inference cost for lesson adaptation in a documented model comparison",
-        },
       },
     ],
   },
@@ -221,6 +224,7 @@ export const verateach = {
     {
       title: "Improving instructional quality while reducing cost and latency",
       summary: "Redefined instructional quality beyond technical correctness and rebuilt generation around it, while reducing generation time and inference cost.",
+      highlight: { value: "74s → 19s", label: "Lesson evaluation time" },
       steps: [
         {
           label: "Evaluate",
@@ -232,7 +236,7 @@ export const verateach = {
         },
         {
           label: "Adapt",
-          body: "I changed the generation approach to match. Each lesson commits to an opening grounded in what students already do, have seen, or understand as a human situation before it is written. Teachers can choose a concise Instructional Plan instead of a full guided lesson. And each AI workflow moves to a new model only when it wins on a fixed set of lessons.",
+          body: "I changed the generation approach to match. Each lesson commits to an opening grounded in what students already do, have seen, or understand as a human situation before it is written. Teachers can choose a concise Instructional Plan instead of a full guided lesson. And each AI workflow moves to a new model only after it matches quality on a fixed set of lessons.",
         },
       ],
       result: "Quality is what teachers and students experience, not only what passes a check. Evaluating it that way made it possible to improve the instructional experience and the product's economics together.",
@@ -434,7 +438,12 @@ export const rygerRecruiter = {
         body: "I kept the existing approach. Recognizing transferable experience is why Ryger exists, and a cheaper, steadier score that misses those candidates would be a worse product.",
       },
     ],
-    note: "Measured before release on a fixed test set of 73 requirement assessments, against the existing system's own judgments. These results are not live customer outcomes.",
+    stats: [
+    { value: "21.9% → 8.2%", label: "Run-to-run assessment variability with the alternative design" },
+    { value: "$0.0129 → ~$0.005", label: "Estimated inference cost per candidate with the alternative design" },
+    { value: "28/28 → 21/28", label: "Transferable-experience judgments kept. The loss that led me to reject it", key: true },
+  ],
+  note: "Measured before release on a fixed test set of 73 requirement assessments, against the existing system's own judgments. These results are not live customer outcomes.",
   } satisfies DecisionStory,
   links: [links.rygerRecruiter],
 } as const;
@@ -503,6 +512,7 @@ export const readmystrip = {
     {
       title: "Turning a three-star review back into five",
       summary: "Delivered customer-requested features and restored a five-star rating.",
+      highlight: { value: "3 → 5 stars", label: "Customer rating restored" },
       steps: [
         {
           label: "Feedback",
@@ -601,6 +611,7 @@ export const grocerySidekick = {
     {
       title: "Rethinking alternative recommendations",
       summary: "Redesigned product discovery around meaningful shopping categories.",
+      highlight: { value: "378", label: "Shopping shelves in the product taxonomy" },
       steps: [
         {
           label: "Evaluate",
@@ -624,6 +635,7 @@ export const grocerySidekick = {
     {
       title: "Rethinking the economics",
       summary: "Eliminated AI inference costs for catalog barcode scans.",
+      highlight: { value: "$0", label: "AI inference cost per catalog barcode scan" },
       steps: gsEconomicsDecision.steps,
       stats: [
         { value: "425K+", label: "Products in the structured intelligence catalog" },
@@ -653,7 +665,7 @@ export const grocerySidekick = {
 } as const;
 
 /* ------------------------------------------------------------------ */
-/*  Approach, perspective, contact                                     */
+/*  Approach and contact                                              */
 /* ------------------------------------------------------------------ */
 
 export const approach = {
@@ -690,24 +702,6 @@ export const approach = {
       title: "Continuous improvement",
       body: "A recurring problem becomes a lasting improvement to the product or the process.",
       example: "When ReadMyStrip customers photographed the strip instead of its chart, the app learned to recognize the mistake and show what to photograph instead.",
-    },
-  ],
-} as const;
-
-export const perspective = {
-  title: "My perspective on applied AI",
-  items: [
-    {
-      title: "Principles hold best when they are built into structure.",
-      body: "VeraTeach asks the model to commit to a student-grounded entry point before writing, which proved more dependable than instructions alone.",
-    },
-    {
-      title: "Where a model runs matters as much as which model it is.",
-      body: "Grocery Sidekick uses large models once, upstream, and serves the result at no inference cost per catalog barcode scan. Architecture shapes long-term economics.",
-    },
-    {
-      title: "Representation can matter as much as the model.",
-      body: "In ReadMyStrip research, how a test pad was presented changed results for two leading models alike, and capture design set the practical ceiling.",
     },
   ],
 } as const;

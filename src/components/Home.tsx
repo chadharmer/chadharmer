@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Decision } from "./Decision";
 import { Evolution } from "./Evolution";
+import { ProductTabs } from "./ProductTabs";
 import { StoryCards } from "./StoryCards";
 import { GsPipeline, RygerPlatform, VtPhilosophy } from "./Diagrams";
 import { Shot } from "./Shot";
@@ -13,7 +14,6 @@ import {
   evolutionTitle,
   grocerySidekick,
   hero,
-  perspective,
   readmystrip,
   rygerPlatform,
   rygerRecruiter,
@@ -75,13 +75,13 @@ function LinkRow({ caseHref, caseLabel, links }: { caseHref: string; caseLabel: 
 function ChapterHead({ id, kicker, title, children }: { id: string; kicker: string; title: string; children: ReactNode }) {
   return (
     <div className="chead">
-      <div>
+      <div className="ctitle">
         <p className="kicker">{kicker}</p>
         <h3 className="title" id={id}>
           {title}
         </h3>
       </div>
-      <div>{children}</div>
+      <div className="cbody">{children}</div>
     </div>
   );
 }
@@ -113,10 +113,12 @@ function Problem({ paragraphs, quote }: { paragraphs: readonly string[]; quote?:
   return (
     <>
       <p className="plabel">The problem</p>
-      {paragraphs.map((p) => (
-        <p key={p}>{p}</p>
-      ))}
-      {quote && <p className="quote">{quote}</p>}
+      <div className="pcols">
+        {paragraphs.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+        {quote && <p className="quote">{quote}</p>}
+      </div>
     </>
   );
 }
@@ -127,7 +129,7 @@ export function Hero() {
   return (
     <div className="wrap">
       <section className="hero" aria-labelledby="hero-name">
-        <div>
+        <div className="id">
           <h1 id="hero-name">{hero.name}</h1>
           <ul className="disciplines" aria-label="Disciplines">
             {hero.disciplines.map((d) => (
@@ -139,8 +141,8 @@ export function Hero() {
           {hero.paragraphs.map((p) => (
             <p key={p}>{p}</p>
           ))}
-          <ContactActions />
         </div>
+        <ContactActions />
       </section>
 
       <ul className="proof" aria-label="Selected accomplishments">
@@ -182,23 +184,28 @@ export function VeraTeachChapter() {
   );
 }
 
-export function RygerChapters() {
+/* The shared platform, shown after each Ryger product. */
+function RygerPlatformChapter({ id }: { id: string }) {
+  return (
+    <section className="chap t-rp" aria-labelledby={id}>
+      <div className="wrap">
+        <ChapterHead id={id} kicker={rygerPlatform.kicker} title={rygerPlatform.title}>
+          <p>{rygerPlatform.body}</p>
+        </ChapterHead>
+        <RygerPlatform />
+        <div className="linkrow">
+          <Link className="more" href="/work/ryger" style={{ color: "var(--accent)" }}>
+            Ryger platform
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function RygerResumeChapter() {
   return (
     <>
-      <section className="chap t-rp" aria-labelledby="rp-title">
-        <div className="wrap">
-          <ChapterHead id="rp-title" kicker={rygerPlatform.kicker} title={rygerPlatform.title}>
-            <p>{rygerPlatform.body}</p>
-          </ChapterHead>
-          <RygerPlatform />
-          <div className="linkrow">
-            <Link className="more" href="/work/ryger" style={{ color: "var(--accent)" }}>
-              Ryger platform
-            </Link>
-          </div>
-        </div>
-      </section>
-
       <section className="chap t-rr" aria-labelledby="rr-title">
         <div className="wrap">
           <ChapterHead id="rr-title" kicker={rygerResume.kicker} title={rygerResume.title}>
@@ -210,7 +217,14 @@ export function RygerChapters() {
           <LinkRow caseHref="/work/ryger-resume" caseLabel="Ryger Resume case study" links={rygerResume.links} />
         </div>
       </section>
+      <RygerPlatformChapter id="rp-title-resume" />
+    </>
+  );
+}
 
+export function RygerRecruiterChapter() {
+  return (
+    <>
       <section className="chap t-ry" aria-labelledby="ry-title">
         <div className="wrap">
           <ChapterHead id="ry-title" kicker={rygerRecruiter.kicker} title={rygerRecruiter.title}>
@@ -224,6 +238,7 @@ export function RygerChapters() {
           <LinkRow caseHref="/work/ryger-recruiter" caseLabel="Ryger Recruiter case study" links={rygerRecruiter.links} />
         </div>
       </section>
+      <RygerPlatformChapter id="rp-title-recruiter" />
     </>
   );
 }
@@ -295,10 +310,27 @@ export function GrocerySidekickChapter() {
           </ul>
         </div>
         <StoryCards stories={g.stories} title={evolutionTitle} />
-        <GsPipeline />
+        <div className="after-stories">
+          <GsPipeline />
+        </div>
         <LinkRow caseHref="/work/grocery-sidekick" caseLabel="Grocery Sidekick case study" links={g.links} />
       </div>
     </section>
+  );
+}
+
+/* Each product's domain, shown on its tab so the range reads at a glance. */
+export function SelectedWork() {
+  return (
+    <ProductTabs
+      items={[
+        { id: "verateach", name: "VeraTeach", sub: "Education · Web", theme: "t-vt", panel: <VeraTeachChapter /> },
+        { id: "ryger-resume", name: "Ryger Resume", sub: "Career intelligence · Web", theme: "t-rr", panel: <RygerResumeChapter /> },
+        { id: "ryger-recruiter", name: "Ryger Recruiter", sub: "Recruiting · Web", theme: "t-ry", panel: <RygerRecruiterChapter /> },
+        { id: "readmystrip", name: "ReadMyStrip", sub: "Computer vision · Mobile", theme: "t-rms", panel: <ReadMyStripChapter /> },
+        { id: "grocery-sidekick", name: "Grocery Sidekick", sub: "Food intelligence · Mobile", theme: "t-gs", panel: <GrocerySidekickChapter /> },
+      ]}
+    />
   );
 }
 
@@ -319,24 +351,6 @@ export function Approach() {
                 <i>In practice</i>
                 {p.example}
               </p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-export function Perspective() {
-  return (
-    <section id="perspective" className="band ins t-ink" aria-labelledby="perspective-title">
-      <div className="wrap">
-        <h2 id="perspective-title">{perspective.title}</h2>
-        <ul className="insg">
-          {perspective.items.map((i) => (
-            <li key={i.title}>
-              <b>{i.title}</b>
-              <span>{i.body}</span>
             </li>
           ))}
         </ul>

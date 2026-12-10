@@ -26,6 +26,16 @@ export function Decision({ d, heading = true }: { d: DecisionStory; heading?: bo
           )}
         </>
       )}
+      {d.stats && (
+        <ul className="dstats" aria-label="Evaluation results">
+          {d.stats.map((s) => (
+            <li key={s.value} className={s.key ? "key" : undefined}>
+              <b>{s.value}</b>
+              <span>{s.label}</span>
+            </li>
+          ))}
+        </ul>
+      )}
       <dl>
         {d.steps.map((s) => (
           <div key={s.label}>

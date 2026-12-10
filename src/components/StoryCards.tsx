@@ -26,6 +26,12 @@ export function StoryCards({ stories, title }: { stories: readonly Story[]; titl
               <span className="n">{String(i + 1).padStart(2, "0")}</span>
               <b>{s.title}</b>
               <span className="sum">{s.summary}</span>
+              {s.highlight && (
+                <span className="hl">
+                  <strong>{s.highlight.value}</strong>
+                  {s.highlight.label}
+                </span>
+              )}
             </button>
             <div id={`${id}-${i}`} className="spanel" role="region" aria-label={s.title} hidden={open !== i}>
               <StoryBody e={s} />
