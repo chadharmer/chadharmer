@@ -207,7 +207,14 @@ export const rygerPlatform = {
 export const rygerResume = {
   kicker: "Ryger Resume · For job seekers",
   title: "Personalized career intelligence",
-  body: "Ryger Resume treats a person's career, not a single document, as the asset. It builds a reusable understanding of their experience from existing resumes and a Career Story in their own words, then applies it to each opportunity.",
+  /* Owner's firsthand account of why the product exists: the problem first,
+     then how the product answers it. Replaces the descriptive intro. */
+  problem: [
+    "Ryger Resume originated from a challenge I experienced during my own job search. My professional experience spans multiple disciplines, and a handful of resume bullets could not adequately represent the breadth of that experience. Most resume tools focused on rewriting bullets, adding keywords, and incorporating metrics that might not accurately reflect a candidate's actual accomplishments.",
+    "I wanted a better way to bring relevant career experience into each application while staying true to what the individual had actually done.",
+    "Through further research and discovery, I identified a broader problem. As AI makes it increasingly easy to generate polished resumes, employers face growing difficulty distinguishing genuine qualifications from well-crafted claims. Meanwhile, qualified candidates struggle to communicate the relevance of their experience, particularly when their career paths are unconventional or their skills are transferable across industries.",
+    "Ryger Resume addresses both challenges by building a deeper understanding of an individual's career, identifying relevant experience for each opportunity, and grounding every tailored resume in what the candidate has actually accomplished.",
+  ],
   capabilities: [
     { title: "Structured career profile", body: "Accomplishments, responsibilities, skills and evidence, organized by role" },
     { title: "Job-fit analysis", body: "Qualifications and transferable experience assessed for each role, with clear guidance on what is missing or unclear" },

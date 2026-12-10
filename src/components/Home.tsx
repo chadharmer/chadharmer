@@ -105,6 +105,19 @@ export function BeyondPrototype({ home = false }: { home?: boolean }) {
   );
 }
 
+/* Why the product exists, at the top of its chapter: labeled so a reader
+   scanning the page finds the problem before the features. */
+function Problem({ paragraphs }: { paragraphs: readonly string[] }) {
+  return (
+    <>
+      <p className="plabel">The problem</p>
+      {paragraphs.map((p) => (
+        <p key={p}>{p}</p>
+      ))}
+    </>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 
 export function Hero() {
@@ -185,7 +198,7 @@ export function RygerChapters() {
       <section className="chap t-rr" aria-labelledby="rr-title">
         <div className="wrap">
           <ChapterHead id="rr-title" kicker={rygerResume.kicker} title={rygerResume.title}>
-            <p>{rygerResume.body}</p>
+            <Problem paragraphs={rygerResume.problem} />
           </ChapterHead>
           <Shot image="rrFit" browser sizes={W.full} />
           <Evolution e={rygerResume.evolution} />

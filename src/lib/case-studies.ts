@@ -243,12 +243,10 @@ export const caseStudies: CaseStudy[] = [
     hero: { kind: "wide", image: "rrFit" },
     sections: [
       {
-        id: "opportunity",
-        eyebrow: "The opportunity",
+        id: "problem",
+        eyebrow: "The problem",
         title: "The career behind the resume is the durable asset",
-        body: [
-          "Job seekers describe the same experience again and again for each application, and most AI resume tools optimize a single document. Ryger Resume captures the career once, in the person's own words, and turns it into structured intelligence that serves every opportunity that follows.",
-        ],
+        body: [...rygerResume.problem],
       },
       {
         id: "experience",
