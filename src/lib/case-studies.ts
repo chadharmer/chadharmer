@@ -9,7 +9,7 @@
  */
 
 import type { ImageKey } from "./images";
-import { evolutionTitle, grocerySidekick, links, readmystrip, rygerRecruiter, rygerResume, verateach, type DecisionStory, type EvolutionStory, type Link } from "./site";
+import { evolutionTitle, grocerySidekick, links, readmystrip, rygerRecruiter, rygerResume, verateach, type DecisionStory, type EvolutionStory, type Link, type Story } from "./site";
 
 export type Theme = "vt" | "rp" | "rr" | "ry" | "rms" | "gs";
 
@@ -48,9 +48,14 @@ export type CaseStudy = {
   links: Link[];
   hero: Figure;
   sections: Section[];
-  insight?: { title: string; body: string };
+  insight?: { eyebrow?: string; title: string; body?: string };
   seo: { title: string; description: string };
 };
+
+/* Story steps hold one paragraph or several; case-study sections want a list. */
+const paras = (b: string | readonly string[]) => (typeof b === "string" ? [b] : [...b]);
+const recruiterProblems: readonly Story[] = rygerRecruiter.problems;
+const gsStories: readonly Story[] = grocerySidekick.stories;
 
 const role = "Founder · product strategy, AI architecture, evaluation and delivery";
 
@@ -312,8 +317,7 @@ export const caseStudies: CaseStudy[] = [
     kicker: "Ryger Recruiter · For recruiters · Web",
     title: "Candidate intelligence beyond keyword matching",
     summary: [
-      "Ryger Recruiter helps recruiters discover, assess and rank candidates on the substance of their experience. Matching combines semantic search, structured rules and contextual AI reasoning.",
-      "It assesses professional experience against each of a role's requirements, is designed to recognize experience that transfers from other fields, and shows the evidence from the candidate's career behind its conclusions.",
+      ...rygerRecruiter.problem,
       "Ryger Recruiter is built and running in production. It is early-stage: its matching has not yet been validated with recruiting teams at scale.",
     ],
     facts: [
@@ -325,17 +329,17 @@ export const caseStudies: CaseStudy[] = [
     hero: { kind: "wide", image: "ryMatch" },
     sections: [
       {
-        id: "opportunity",
-        eyebrow: "The opportunity",
-        title: "Qualified people are missed when their experience is described differently",
-        body: [
-          "Keyword screening rewards candidates who use the posting's vocabulary and overlooks those whose experience transfers from another field or is described in different terms. At the same time, the relationships recruiters build rarely accumulate into something they can reuse.",
-        ],
+        id: "talent-network",
+        eyebrow: "Problem 1",
+        title: rygerRecruiter.problems[0].title,
+        body: [...paras(recruiterProblems[0].steps[0].body), ...paras(recruiterProblems[0].steps[1].body)],
+        figure: { kind: "wide", image: "ryLanding", caption: "A recruiter's careers site, shown with demo data." },
       },
       {
         id: "matching",
-        eyebrow: "Matching",
-        title: "Three complementary capabilities",
+        eyebrow: "Problem 2",
+        title: rygerRecruiter.problems[1].title,
+        body: [...paras(recruiterProblems[1].steps[0].body), ...paras(recruiterProblems[1].steps[1].body)],
         points: [
           { title: "Semantic search", body: "Finds people in the recruiter's pool whose background fits the role even when their words differ from the posting." },
           { title: "Structured rules", body: "Consistent, auditable rules for requirements and ranking." },
@@ -344,27 +348,23 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         id: "assessment",
-        eyebrow: "Requirement-level assessment",
-        title: "Explainable conclusions, backed by evidence",
-        body: [
-          "Each requirement is marked Met, Review or Missed, with the reasoning and the evidence from the candidate's career. The assessment is designed to ground each conclusion in the candidate's own record, and strengths, gaps and supporting evidence are presented together, so judgment stays with the recruiter.",
-        ],
+        eyebrow: "Problem 3",
+        title: rygerRecruiter.problems[2].title,
+        body: [...paras(recruiterProblems[2].steps[0].body), ...paras(recruiterProblems[2].steps[1].body)],
+        points: [...(recruiterProblems[2].steps[1].points ?? [])],
         figure: { kind: "aside", image: "ryReview", caption: "A requirement marked Review, with its reasoning and evidence." },
       },
       {
-        id: "decision",
-        eyebrow: "Product decision",
-        title: rygerRecruiter.decision.title,
-        decision: rygerRecruiter.decision,
+        id: "viability",
+        eyebrow: "Commercial viability",
+        title: rygerRecruiter.decision.lead.title,
+        body: [...rygerRecruiter.decision.lead.body],
       },
       {
-        id: "network",
-        eyebrow: "Candidate pools",
-        title: "Candidates who stay with the recruiter between roles",
-        body: [
-          "Recruiters keep their own candidate relationships. A branded landing page invites candidates to apply, and candidates from uploads and the landing page stay in the recruiter's own pool, ready to be considered for future roles.",
-        ],
-        figure: { kind: "wide", image: "ryLanding", caption: "A recruiter's landing page, shown with demo data." },
+        id: "decision",
+        eyebrow: rygerRecruiter.decision.label,
+        title: rygerRecruiter.decision.title,
+        decision: rygerRecruiter.decision,
       },
       {
         id: "platform",
@@ -376,6 +376,10 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
     ],
+    insight: {
+      eyebrow: "The goal",
+      title: rygerRecruiter.goal,
+    },
     seo: {
       title: "Ryger Recruiter — Case Study",
       description:
@@ -391,10 +395,7 @@ export const caseStudies: CaseStudy[] = [
     theme: "rms",
     kicker: "ReadMyStrip · Consumer computer vision · iOS and Android",
     title: "Manufacturer-independent test strip reading with computer vision",
-    summary: [
-      "Reading a water test strip by eye means comparing small pads with a printed chart, often in poor light. Every brand prints its own chart, so a library of known products can never keep up.",
-      "ReadMyStrip reads the chart the customer already owns. They photograph it once, then scan strips for readings, status and treatment guidance for pool, spa and aquarium water. Multimodal AI handles perception; deterministic code makes every decision.",
-    ],
+    summary: [...readmystrip.problem],
     facts: [
       { label: "Role", value: role },
       { label: "Platform", value: "iOS and Android" },
@@ -424,6 +425,7 @@ export const caseStudies: CaseStudy[] = [
         body: [
           "Charts arrive as flat cards and as labels wrapped around curved bottles, photographed in varied light on many phone cameras. Bottle charts are captured in two or three photos. Guided capture, preview and retake, and typed refusals give specific, actionable feedback when a photo can't be read.",
         ],
+        evolution: readmystrip.stories[0],
       },
       {
         id: "studio",
@@ -454,15 +456,22 @@ export const caseStudies: CaseStudy[] = [
         eyebrow: "Responding to customer behavior",
         title: "Guidance isn't a guardrail. Activity isn't success.",
         body: [
-          "Setup data showed that about a third of chart-setup attempts failed because customers photographed the test strip instead of the reference chart, sometimes several times in a row. The root cause was traced across the whole setup journey, from onboarding to capture guidance.",
-          "The product now recognizes when a chart photo contains no chart and explains, with a visual example, what to photograph instead. Guidance throughout setup shows the difference between the chart and the strip, and a scan without a saved chart leads to chart setup rather than a retake loop.",
+          "Setup data showed that about a third of chart-setup attempts failed because customers photographed the test strip instead of the reference chart, sometimes several times in a row. Guidance throughout setup now shows the difference between the chart and the strip, and a scan without a saved chart leads to chart setup rather than a retake loop.",
           "The same review changed when the app asks for a rating: from a count of scans to successful testing across several days, just after a result, in a visit without problems. Instructions alone don't prevent a mistake the product can recognize, and use alone doesn't mean a customer is being served well.",
         ],
+        evolution: readmystrip.stories[3],
+      },
+      {
+        id: "feedback",
+        eyebrow: "Closing the feedback loop",
+        title: readmystrip.stories[2].title,
+        evolution: readmystrip.stories[2],
       },
     ],
     insight: {
-      title: "Representation can matter as much as the model",
-      body: "Choosing the right model mattered less than deciding how the problem was presented to it and how the photograph was captured. Building Model Studio made those questions measurable.",
+      eyebrow: "Lessons learned",
+      title: readmystrip.lessons.title,
+      body: `${readmystrip.lessons.body} ${readmystrip.lessons.personal}`,
     },
     seo: {
       title: "ReadMyStrip — Case Study",
@@ -479,10 +488,7 @@ export const caseStudies: CaseStudy[] = [
     theme: "gs",
     kicker: "Grocery Sidekick · Food intelligence · iOS and Android",
     title: "Personalized food intelligence at scale",
-    summary: [
-      "Grocery Sidekick checks each product against a shopper's allergens, diets and ingredient preferences, shows the label evidence behind every finding, explains ingredients in plain language and recommends comparable alternatives that meet all of their criteria.",
-      "The architecture is the accomplishment. AI is applied upstream to create reusable intelligence across the whole catalog; that intelligence is structured and validated; and the app delivers it directly, with no inference needed for a catalog barcode scan.",
-    ],
+    summary: [...grocerySidekick.problem],
     facts: [
       { label: "Role", value: role },
       { label: "Platform", value: "iOS and Android" },
@@ -495,12 +501,13 @@ export const caseStudies: CaseStudy[] = [
         id: "experience",
         eyebrow: "The experience",
         title: "A personal answer, with the evidence",
-        points: [
-          { title: "Your rules", body: "Allergens, including alpha-gal, and other ingredients a shopper chooses to avoid." },
-          { title: "Label evidence", body: "Each finding shows the ingredient responsible, as printed on the label." },
-          { title: "Plain-language explanations", body: "A curated dictionary of more than 1,300 ingredients and 3,800 aliases." },
-          { title: "Comparable alternatives", body: "Products from the same shelf that meet every one of the shopper's criteria." },
-        ],
+        points: [...grocerySidekick.capabilities],
+      },
+      {
+        id: "data-quality",
+        eyebrow: "Data quality and context",
+        title: grocerySidekick.stories[0].title,
+        evolution: grocerySidekick.stories[0],
       },
       {
         id: "economics",
@@ -523,12 +530,20 @@ export const caseStudies: CaseStudy[] = [
         decision: grocerySidekick.decision,
       },
       {
-        id: "classification",
-        eyebrow: "Classification at scale",
-        title: "303,870 product groups organized into a 378-shelf taxonomy",
+        id: "alternatives",
+        eyebrow: "Customer relevance",
+        title: grocerySidekick.stories[1].title,
         body: [
-          "A batch classification run placed every product group onto a fixed shelf vocabulary, which powers comparable alternatives. Groups that didn't clearly belong to a shelf were deliberately left unassigned rather than forced, so alternatives are only offered where the comparison is meaningful.",
+          "A batch classification run placed every product group onto a fixed shelf vocabulary. Groups that didn't clearly belong to a shelf were deliberately left unassigned rather than forced, so alternatives are only offered where the comparison is meaningful.",
+          "Every suggestion must clear all of the shopper's rules, and each is labeled with the shelf it was compared against, so the reasoning is visible.",
         ],
+        evolution: {
+          ...gsStories[1],
+          stats: [
+            ...(gsStories[1].stats ?? []),
+            { value: "20% → 4%", label: "Unsuitable suggestions in a blind, model-graded comparison across 1,506 products" },
+          ],
+        },
       },
       {
         id: "quality",
@@ -542,15 +557,6 @@ export const caseStudies: CaseStudy[] = [
           { value: "403,126", label: "Product groups screened for contradictions" },
           { value: "$15.60", label: "Cost of the full-catalog screen" },
           { value: "206", label: "Confirmed issues corrected before release" },
-        ],
-      },
-      {
-        id: "alternatives",
-        eyebrow: "Better alternatives",
-        title: "Suggestions that fit the shopper's rules and the shelf",
-        body: [
-          "Moving alternatives onto the shelf taxonomy reduced unsuitable suggestions from 20% to 4% in a blind, model-graded comparison across 1,506 products.",
-          "Every suggestion must clear all of the shopper's rules, and each is labeled with the shelf it was compared against, so the reasoning is visible.",
         ],
       },
     ],

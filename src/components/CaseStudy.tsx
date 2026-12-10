@@ -112,7 +112,7 @@ function SectionView({ s }: { s: Section }) {
           </ul>
         )}
         {s.points && (
-          <ul className="points" style={{ "--n": s.points.length === 3 ? 3 : 4 } as React.CSSProperties}>
+          <ul className="points" style={{ "--n": s.points.length <= 3 ? s.points.length : 4 } as React.CSSProperties}>
             {s.points.map((p) => (
               <li key={p.title}>
                 <b>{p.title}</b>
@@ -194,9 +194,9 @@ export function CaseStudyView({ c }: { c: CaseStudy }) {
       {c.insight && (
         <section className="insight" aria-label="Professional insight">
           <div className="wrap">
-            <p className="eyebrow">Insight</p>
+            <p className="eyebrow">{c.insight.eyebrow ?? "Insight"}</p>
             <blockquote>{c.insight.title}</blockquote>
-            <p>{c.insight.body}</p>
+            {c.insight.body && <p>{c.insight.body}</p>}
           </div>
         </section>
       )}

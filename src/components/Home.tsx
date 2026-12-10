@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Decision } from "./Decision";
 import { Evolution } from "./Evolution";
+import { StoryCards } from "./StoryCards";
 import { GsPipeline, RygerPlatform, VtPhilosophy } from "./Diagrams";
 import { Shot } from "./Shot";
 import {
@@ -9,6 +10,7 @@ import {
   approach,
   beyondPrototype,
   contact,
+  evolutionTitle,
   grocerySidekick,
   hero,
   perspective,
@@ -107,13 +109,14 @@ export function BeyondPrototype({ home = false }: { home?: boolean }) {
 
 /* Why the product exists, at the top of its chapter: labeled so a reader
    scanning the page finds the problem before the features. */
-function Problem({ paragraphs }: { paragraphs: readonly string[] }) {
+function Problem({ paragraphs, quote }: { paragraphs: readonly string[]; quote?: string }) {
   return (
     <>
       <p className="plabel">The problem</p>
       {paragraphs.map((p) => (
         <p key={p}>{p}</p>
       ))}
+      {quote && <p className="quote">{quote}</p>}
     </>
   );
 }
@@ -210,10 +213,12 @@ export function RygerChapters() {
       <section className="chap t-ry" aria-labelledby="ry-title">
         <div className="wrap">
           <ChapterHead id="ry-title" kicker={rygerRecruiter.kicker} title={rygerRecruiter.title}>
-            <p>{rygerRecruiter.body}</p>
+            <Problem paragraphs={rygerRecruiter.problem} quote={rygerRecruiter.goal} />
           </ChapterHead>
-          <Shot image="ryMatch" browser sizes={W.full} />
-          <Caps items={rygerRecruiter.capabilities} />
+          <StoryCards stories={rygerRecruiter.problems} />
+          <div className="after-stories">
+            <Shot image="ryMatch" browser sizes={W.full} />
+          </div>
           <Decision d={rygerRecruiter.decision} />
           <LinkRow caseHref="/work/ryger-recruiter" caseLabel="Ryger Recruiter case study" links={rygerRecruiter.links} />
         </div>
@@ -228,7 +233,7 @@ export function ReadMyStripChapter() {
     <section className="chap t-rms" aria-labelledby="rms-title">
       <div className="wrap">
         <ChapterHead id="rms-title" kicker={r.kicker} title={r.title}>
-          <p>{r.body}</p>
+          <Problem paragraphs={r.problem} />
         </ChapterHead>
         <div className="split">
           <div className="phones">
@@ -245,6 +250,7 @@ export function ReadMyStripChapter() {
             ))}
           </ul>
         </div>
+        <StoryCards stories={r.stories} title={evolutionTitle} />
         <div className="ms">
           <div className="label">
             <h4>{r.studio.title}</h4>
@@ -252,7 +258,12 @@ export function ReadMyStripChapter() {
           </div>
           <Shot image="msScanReview" browser sizes={W.full} />
         </div>
-        <Decision d={r.decision} />
+        <div className="lessons">
+          <p className="plabel">Lessons learned</p>
+          <p className="quote">{r.lessons.title}</p>
+          <p>{r.lessons.body}</p>
+          <p className="personal">{r.lessons.personal}</p>
+        </div>
         <LinkRow caseHref="/work/readmystrip" caseLabel="ReadMyStrip case study" links={r.links} />
       </div>
     </section>
@@ -265,7 +276,7 @@ export function GrocerySidekickChapter() {
     <section className="chap t-gs" aria-labelledby="gs-title">
       <div className="wrap">
         <ChapterHead id="gs-title" kicker={g.kicker} title={g.title}>
-          <p>{g.body}</p>
+          <Problem paragraphs={g.problem} />
         </ChapterHead>
         <div className="split">
           <div className="phones">
@@ -273,17 +284,17 @@ export function GrocerySidekickChapter() {
             <Shot image="gsAlternatives" phone sizes={W.phone} />
             <Shot image="gsIngredients" phone sizes={W.phone} />
           </div>
-          <ul className="gsstats">
-            {g.stats.map((s) => (
-              <li key={s.value}>
-                <b>{s.value}</b>
-                <span>{s.label}</span>
+          <ul className="feat">
+            {g.capabilities.map((f) => (
+              <li key={f.title}>
+                <b>{f.title}</b>
+                <span>{f.body}</span>
               </li>
             ))}
           </ul>
         </div>
+        <StoryCards stories={g.stories} title={evolutionTitle} />
         <GsPipeline />
-        <Decision d={g.decision} />
         <LinkRow caseHref="/work/grocery-sidekick" caseLabel="Grocery Sidekick case study" links={g.links} />
       </div>
     </section>

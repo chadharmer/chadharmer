@@ -88,12 +88,35 @@ export type Link = { label: string; href: string };
 
 /* A product decision: the problem, the decision and its reasoning, and the
    outcome or trade-off. Shown in the homepage chapter and the case study. */
-export type DecisionStory = { title: string; steps: readonly { label: string; body: string }[] };
+export type DecisionStory = {
+  title: string;
+  steps: readonly { label: string; body: string }[];
+  /* Optional: a label other than "Product decision", a lead-in that explains
+     why the decision mattered, and a note on how results were measured. */
+  label?: string;
+  lead?: { title: string; body: readonly string[] };
+  note?: string;
+};
 
 /* Customer discovery and product evolution: what customers revealed and how
    the product changed. Two to four steps whose labels each product chooses,
    then the result. Shown on the homepage and in the case study. */
-export type EvolutionStory = { steps: readonly { label: string; body: string }[]; result: string };
+export type StoryStep = {
+  label: string;
+  body: string | readonly string[];
+  points?: readonly { title: string; body: string }[];
+};
+export type EvolutionStory = {
+  steps: readonly StoryStep[];
+  result?: string;
+  /* Outcome figures the story explains. */
+  stats?: readonly { value: string; label: string }[];
+  /* Labeled columns (problem and approach) instead of numbered steps. */
+  plain?: boolean;
+};
+/* One of several stories in a chapter: the card shows the title and what
+   was accomplished; opening it shows the story. */
+export type Story = EvolutionStory & { title: string; summary: string };
 export const evolutionTitle = "Customer Discovery and Product Evolution";
 
 /* ------------------------------------------------------------------ */
@@ -244,14 +267,92 @@ export const rygerResume = {
 export const rygerRecruiter = {
   kicker: "Ryger Recruiter · For recruiters",
   title: "Candidate intelligence beyond keyword matching",
-  body: "Matching combines semantic search, structured rules and contextual AI reasoning. It assesses professional experience against each of a role's requirements, is designed to recognize experience that transfers from other fields, and shows the evidence from the candidate's career behind its conclusions.",
-  capabilities: [
-    { title: "Discovery and ranking", body: "Candidates found in the recruiter's own pool by meaning, not just keywords, and ranked on their assessment" },
-    { title: "Requirement-level assessment", body: "Each requirement marked Met, Review or Missed, with the reasoning and supporting evidence shown" },
-    { title: "Explainable conclusions", body: "Strengths, gaps and evidence together; judgment stays with the recruiter" },
-    { title: "Reusable candidate pools", body: "Candidates from uploads and the recruiter's own landing page stay in the recruiter's pool for future roles" },
+  problem: [
+    "Ryger Recruiter originated from another challenge I experienced during my job search. I was receiving frequent recruiter outreach for positions that had little relevance to my experience. This prompted me to investigate recruitment workflows, sourcing strategies, candidate matching, and the economics behind them.",
+    "Through research and discovery, I identified several interconnected problems and opportunities.",
   ],
+  goal: "The goal is not to replace recruiter judgment, but to provide better information, reduce repetitive work, and allow recruiters to spend more time applying their expertise where it matters.",
+  /* The three problems and how the product answers each. Each card states
+     what was built; the panel gives the problem and the approach. */
+  problems: [
+    {
+      title: "Repeated sourcing and underutilized candidate networks",
+      summary: "Built a platform that allows recruiters to grow and retain their talent networks, immediately surfacing relevant candidates for new opportunities rather than starting each search from scratch.",
+      plain: true,
+      steps: [
+        {
+          label: "The problem",
+          body: [
+            "I observed recurring challenges: repeated sourcing efforts, high-volume outreach with low response rates, and an increasing emphasis on agentic sourcing and identifying passive candidates. At the same time, a common frustration among recruiters was receiving hundreds of applications and having to identify qualified candidates within that volume.",
+            "These challenges raised two questions. How can recruiters more effectively identify qualified candidates? And how can they retain and reuse the candidate intelligence they invest so much time developing?",
+          ],
+        },
+        {
+          label: "My approach",
+          body: [
+            "Ryger Recruiter evolved into a talent intelligence platform built around each recruiter's own talent network. Recruiters can build their talent networks through multiple points of entry, including bulk resume uploads and their own careers site, where they can publish opportunities and receive applications directly into the platform.",
+            "Candidates can be evaluated for the positions they applied for while remaining discoverable for future opportunities. Rather than starting from scratch with each new assignment, recruiters see relevant candidates from their existing talent network as soon as a new role arrives, so evaluation and targeted outreach can begin right away.",
+          ],
+        },
+      ],
+    },
+    {
+      title: "Recognizing genuinely qualified candidates",
+      summary: "Designed a matching approach that balances recognition of transferable experience, assessment quality, consistency, and commercial viability at scale.",
+      plain: true,
+      steps: [
+        {
+          label: "The problem",
+          body: "Traditional keyword matching can miss transferable skills, while semantic similarity alone cannot determine whether someone genuinely meets a job requirement. AI enables deeper contextual assessment, but accuracy, consistency, explainability, and cost become critical considerations at scale.",
+        },
+        {
+          label: "My approach",
+          body: [
+            "I wanted to develop a matching approach that could recognize relevant and transferable experience, assess candidates against individual job requirements, and support its conclusions with evidence while remaining commercially viable at scale.",
+            "This required developing expertise in vector search, embeddings, semantic matching, and contextual AI reasoning, as well as evaluating the strengths, limitations, and economics of different approaches.",
+          ],
+        },
+      ],
+    },
+    {
+      title: "Black-box scoring and fragmented recruiter workflows",
+      summary: "Designed an evidence-backed, requirement-level assessment workspace that helps recruiters focus their professional judgment where it matters most.",
+      plain: true,
+      steps: [
+        {
+          label: "The problem",
+          body: [
+            "Another recurring issue I encountered during discovery was recruitment tooling that provided candidate matching scores without sufficient explanation of how those scores were determined. These tools often appeared to make decisions rather than support the recruiter's professional judgment and experience.",
+            "Recruiters also needed to navigate between multiple screens or browser tabs to review resumes, job requirements, and supporting information.",
+          ],
+        },
+        {
+          label: "My approach",
+          body: "I designed Ryger Recruiter around two principles:",
+          points: [
+            {
+              title: "Requirement-level assessment",
+              body: "Top candidates are evaluated against individual job requirements, with clear Met, Missed, or Review indicators. This allows recruiters to quickly understand a candidate's qualifications and focus their attention on areas where their judgment and experience matter most.",
+            },
+            {
+              title: "Evidence-backed reasoning within a focused workspace",
+              body: "Where available, assessment conclusions are presented alongside supporting evidence from the candidate's experience. Recruiters can review the requirements, assessments, reasoning, and supporting information within a focused workspace without repeatedly switching between screens or tabs.",
+            },
+          ],
+        },
+      ],
+    },
+  ] satisfies readonly Story[],
   decision: {
+    label: "Product decision · Pre-release evaluation",
+    lead: {
+      title: "Building for Commercial Viability",
+      body: [
+        "The initial matching and assessment approach delivered meaningful results during testing. However, when I modeled the cost of evaluating candidates at the volumes recruiters could realistically encounter, I identified a fundamental problem: a solution that worked well in testing was not economically viable at scale.",
+        "Rather than accepting those costs or compromising assessment quality, I stepped back and explored alternative approaches, including vector search, semantic matching, and progressive assessment. The objective was to reserve more expensive AI reasoning for candidates where deeper evaluation would deliver meaningful value.",
+        "This shifted the challenge from simply building an effective matching system to designing one that could deliver customer value while supporting a sustainable business model.",
+      ],
+    },
     title: "Choosing customer value over a better-looking metric",
     steps: [
       {
@@ -267,14 +368,38 @@ export const rygerRecruiter = {
         body: "I kept the existing approach. Recognizing transferable experience is why Ryger exists, and a cheaper, steadier score that misses those candidates would be a worse product.",
       },
     ],
+    note: "Measured before release on a fixed test set of 73 requirement assessments, against the existing system's own judgments. These results are not live customer outcomes.",
   } satisfies DecisionStory,
   links: [links.rygerRecruiter],
 } as const;
 
+const rmsStudioDecision = {
+  title: "Building the research tool the problem needed",
+  steps: [
+    {
+      label: "The problem",
+      body: "Reading a strip from a phone photo has no answer key. Early errors were fixed one prompt adjustment at a time, which made it impossible to tell whether a change improved the product or only moved the error somewhere else.",
+    },
+    {
+      label: "The decision",
+      body: "Build the missing instrument. Model Studio turned each question about reading quality into a controlled experiment instead of a judgment call.",
+    },
+    {
+      label: "The result",
+      body: "It showed that how a pad is presented and photographed matters as much as which model reads it, which pointed the work toward capture design. It also kept a tempting prompt fix from shipping when it helped one strip and made others less consistent.",
+    },
+  ],
+} satisfies DecisionStory;
+
 export const readmystrip = {
   kicker: "ReadMyStrip · Consumer computer vision · iOS and Android",
   title: "Manufacturer-independent test strip reading with computer vision",
-  body: "Every test strip brand prints its own color chart. Rather than relying on a library of known products, ReadMyStrip reads the chart the customer already owns: photograph it once, then scan strips for readings, status and treatment guidance for pool, spa and aquarium water.",
+  problem: [
+    "ReadMyStrip originated from a simple frustration: I hated reading pool test strips.",
+    "Comparing multiple shades of similar colors, remembering individual readings while interpreting the remaining test pads, and trying to complete the process before the colors began to change made a routine maintenance task unnecessarily frustrating.",
+    "I wanted to create a product that could interpret test strips, provide clear results, and help customers understand their water chemistry without the frustration of manually comparing colors.",
+    "What initially appeared to be a straightforward application of multimodal AI turned into a much more complex challenge involving water chemistry, manufacturer-specific testing procedures, color interpretation, lighting conditions, camera behavior, and model reliability.",
+  ],
   features: [
     { title: "Multimodal AI", body: "A vision model compares each pad on the strip with the matching row of the customer's own chart." },
     { title: "Deterministic processing", body: "Code validates every reading against what the chart prints, sets status from the chart's ranges and calculates treatment." },
@@ -284,35 +409,162 @@ export const readmystrip = {
     title: "Model Studio",
     body: "A purpose-built computer vision research environment for the product: blind labeling of real-world scans, versioned datasets, structured evaluation, and experiments comparing models and ways of representing a test pad. It turns accuracy work into a repeatable discipline.",
   },
-  decision: {
-    title: "Building the research tool the problem needed",
-    steps: [
-      {
-        label: "The problem",
-        body: "Reading a strip from a phone photo has no answer key. Early errors were fixed one prompt adjustment at a time, which made it impossible to tell whether a change improved the product or only moved the error somewhere else.",
-      },
-      {
-        label: "The decision",
-        body: "Build the missing instrument. Model Studio turned each question about reading quality into a controlled experiment instead of a judgment call.",
-      },
-      {
-        label: "The result",
-        body: "It showed that how a pad is presented and photographed matters as much as which model reads it, which pointed the work toward capture design. It also kept a tempting prompt fix from shipping when it helped one strip and made others less consistent.",
-      },
-    ],
-  } satisfies DecisionStory,
+  stories: [
+    {
+      title: "Solving an AI problem through customer experience design",
+      summary: "Addressed repeated chart-reading errors by redesigning the camera experience rather than the model.",
+      steps: [
+        {
+          label: "Evaluate",
+          body: "During initial development and evaluation, I encountered repeated errors when the model attempted to associate colors on reference charts with their corresponding numerical values and acceptable ranges.",
+        },
+        {
+          label: "Discover",
+          body: "After evaluating different approaches to improving model performance, I stepped back and examined the images themselves. I recognized that customers could capture images from too far away for the model to reliably interpret the numerical values and labels.",
+        },
+        {
+          label: "Adapt",
+          body: "Rather than continuing to adjust prompts or experiment with different models, I addressed the problem through interface design. I introduced a visual frame within the camera experience, guiding users to position the reference chart close enough to capture the detail required for accurate interpretation.",
+        },
+      ],
+      result: "This reinforced an important principle: an AI performance problem is not necessarily a problem with the AI itself.",
+    },
+    {
+      title: rmsStudioDecision.title,
+      summary: "Built Model Studio, a computer vision research environment that turned reading quality into controlled experiments.",
+      steps: rmsStudioDecision.steps,
+    },
+    {
+      title: "Turning a three-star review back into five",
+      summary: "Delivered customer-requested features and restored a five-star rating.",
+      steps: [
+        {
+          label: "Feedback",
+          body: "One of the first customers initially rated ReadMyStrip five stars but subsequently reduced their rating to three, identifying two missing capabilities: the ability to add notes to readings and access a history beyond their most recent test.",
+        },
+        {
+          label: "Response",
+          body: "I evaluated the feedback, prioritized both capabilities, and incorporated them into the product. Once the features were available, I responded to the customer's review to let them know their feedback had been addressed.",
+        },
+      ],
+      result: "The customer restored their five-star rating. Beyond improving the product, this demonstrated the importance of closing the customer feedback loop and showing customers that their input directly influences product development.",
+    },
+    {
+      title: "Turning negative feedback into preventive controls",
+      summary: "A one-star review prompted a production investigation that uncovered unexpected customer behavior and led to preventive validation controls.",
+      steps: [
+        {
+          label: "Investigate",
+          body: "A one-star review without an accompanying comment prompted a detailed investigation into production usage, customer journeys, and submitted images.",
+        },
+        {
+          label: "Discover",
+          body: "The investigation revealed an unexpected customer behavior. Despite the onboarding instructions, some customers were photographing an undipped test strip rather than the manufacturer's reference chart, creating an invalid foundation for subsequent readings.",
+        },
+        {
+          label: "Adapt",
+          body: "Rather than relying solely on clearer instructions, I introduced a validation control to ensure that the submitted image contained an actual reference chart. I also added specific error messaging to help customers understand what was wrong and how to correct it.",
+        },
+      ],
+      result: "The product evolved from relying on customers to follow instructions correctly to actively identifying and preventing a known failure scenario.",
+    },
+  ] satisfies readonly Story[],
+  lessons: {
+    title: "Reliable AI products require evaluating the entire customer journey, not just the performance of the underlying model.",
+    body: "Interface design, input quality, customer behavior, feedback, and preventive controls all contribute to the quality of the final experience.",
+    personal: "On a more personal note, I built ReadMyStrip because I hated reading test strips. In the process, I managed to read a lifetime's worth of test strips in a matter of months.",
+  },
+  decision: rmsStudioDecision,
   links: [links.readmystripIos, links.readmystripAndroid],
 } as const;
+
+const gsEconomicsDecision = {
+  title: "Rethinking the economics: build the intelligence once instead of inferring it on every scan",
+  steps: [
+    {
+      label: "The problem",
+      body: "The obvious design called a model each time a shopper scanned a product. Cost would grow with every scan, answers would depend on a connection in the store, and the same product could be judged differently from one scan to the next.",
+    },
+    {
+      label: "The decision",
+      body: "Treat inference as a design choice, not a default. Large models do the difficult judgment once, across the whole catalog, and the app serves the same validated answer every time.",
+    },
+    {
+      label: "The result",
+      body: "Answers are instant, work offline and carry no inference cost per catalog barcode scan, across 425K+ products classified for $114. The product's economics no longer depend on how often shoppers scan.",
+    },
+  ],
+} satisfies DecisionStory;
 
 export const grocerySidekick = {
   kicker: "Grocery Sidekick · Food intelligence · iOS and Android",
   title: "Personalized food intelligence at scale",
-  body: "Grocery Sidekick checks each product against a shopper's allergens, diets and ingredient preferences, shows the label evidence behind every finding and recommends comparable alternatives that meet all of their criteria. AI creates the intelligence upstream, so scanning a catalog barcode needs no recurring inference.",
-  stats: [
-    { value: "425K+", label: "Products in the structured intelligence catalog" },
-    { value: "$114", label: "AI classification cost for 303,870 product groups" },
-    { value: "$0", label: "AI inference cost per catalog barcode scan" },
+  problem: [
+    "Grocery Sidekick originated from a simple frustration: trying to read increasingly small ingredient labels while shopping.",
+    "For people avoiding specific ingredients, whether because of dietary preferences, allergies, or personal health considerations, shopping can involve repeatedly searching lengthy ingredient lists for unfamiliar terms.",
+    "I wanted to simplify that experience without imposing a universal definition of healthy food. Rather than assigning food scores or overwhelming customers with nutritional information, Grocery Sidekick allows individuals to define what matters to them and quickly identify relevant ingredients.",
+    "The objective was simplicity for the customer, even when achieving that simplicity required considerable complexity behind the scenes.",
   ],
+  /* The personal experience, shown beside the app screens and in the case study. */
+  capabilities: [
+    { title: "Your rules", body: "Allergens, including alpha-gal, and other ingredients a shopper chooses to avoid." },
+    { title: "Label evidence", body: "Each finding shows the ingredient responsible, as printed on the label." },
+    { title: "Plain-language explanations", body: "A curated dictionary of more than 1,300 ingredients and 3,800 aliases." },
+    { title: "Comparable alternatives", body: "Products from the same shelf that meet every one of the shopper's criteria." },
+  ],
+  stories: [
+    {
+      title: "When bacon became vegan",
+      summary: "Identified and corrected a systemic classification issue affecting more than 1,000 products.",
+      steps: [
+        {
+          label: "Discover",
+          body: "During a production investigation, I discovered that bacon was being incorrectly classified as vegan. Further investigation revealed that the problem extended beyond an individual product. An audit identified more than 1,000 meat and fish products affected by the same underlying issue.",
+        },
+        {
+          label: "Investigate",
+          body: "The classification approach relied heavily on ingredient information. Some bacon products listed curing ingredients without explicitly identifying the meat itself. Although the system was evaluating the available ingredient data, it lacked the broader product context necessary to reach the correct conclusion.",
+        },
+        {
+          label: "Adapt",
+          body: "Rather than correcting individual product records or creating an exception specifically for bacon, I expanded the classification logic to incorporate product identity alongside ingredient information. The change was released to both iOS and Android, and the corrected behavior was verified.",
+        },
+      ],
+      result: "Accurately processing the available data does not necessarily produce an accurate conclusion. Understanding what information is missing and incorporating the broader context necessary to interpret it are equally important.",
+    },
+    {
+      title: "Rethinking alternative recommendations",
+      summary: "Redesigned product discovery around meaningful shopping categories.",
+      steps: [
+        {
+          label: "Evaluate",
+          body: "One of the objectives of Grocery Sidekick was to help customers discover alternative products that better aligned with their ingredient preferences. During evaluation, I discovered that the initial recommendation approach could return products that satisfied those preferences but were not relevant alternatives to the product the customer was considering.",
+        },
+        {
+          label: "Discover",
+          body: "The problem was not simply identifying products without unwanted ingredients. It was understanding what customers were actually shopping for and what they would consider a reasonable substitute.",
+        },
+        {
+          label: "Adapt",
+          body: "Rather than continuing to refine recommendations across the entire product catalog, I developed a shelf-based architecture that organizes products into meaningful shopping categories. This allows alternative recommendations to consider both the customer's ingredient preferences and the context of their purchasing decision.",
+        },
+      ],
+      result: "Technically valid recommendations are not necessarily useful recommendations. Evaluation must consider whether the product satisfies the customer's actual intent, not simply whether the underlying system produces a valid result.",
+      stats: [
+        { value: "378", label: "Shopping shelves in the product taxonomy" },
+        { value: "$114", label: "AI classification cost for 303,870 product groups" },
+      ],
+    },
+    {
+      title: "Rethinking the economics",
+      summary: "Eliminated AI inference costs for catalog barcode scans.",
+      steps: gsEconomicsDecision.steps,
+      stats: [
+        { value: "425K+", label: "Products in the structured intelligence catalog" },
+        { value: "$0", label: "AI inference cost per catalog barcode scan" },
+      ],
+    },
+  ] satisfies readonly Story[],
   pipeline: [
     {
       step: "1 · Upstream",
@@ -330,23 +582,7 @@ export const grocerySidekick = {
       body: "The catalog ships on the device with answers precomputed, so catalog barcode scans are immediate and work without a connection.",
     },
   ],
-  decision: {
-    title: "Rethinking the economics: build the intelligence once instead of inferring it on every scan",
-    steps: [
-      {
-        label: "The problem",
-        body: "The obvious design called a model each time a shopper scanned a product. Cost would grow with every scan, answers would depend on a connection in the store, and the same product could be judged differently from one scan to the next.",
-      },
-      {
-        label: "The decision",
-        body: "Treat inference as a design choice, not a default. Large models do the difficult judgment once, across the whole catalog, and the app serves the same validated answer every time.",
-      },
-      {
-        label: "The result",
-        body: "Answers are instant, work offline and carry no inference cost per catalog barcode scan, across 425K+ products classified for $114. The product's economics no longer depend on how often shoppers scan.",
-      },
-    ],
-  } satisfies DecisionStory,
+  decision: gsEconomicsDecision,
   links: [links.grocerySidekickIos, links.grocerySidekickAndroid],
 } as const;
 
