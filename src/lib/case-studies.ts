@@ -68,10 +68,7 @@ export const caseStudies: CaseStudy[] = [
     theme: "vt",
     kicker: "VeraTeach · Education · Web",
     title: "An intelligent instructional workspace for K–12 teachers",
-    summary: [
-      "VeraTeach supports the full instructional cycle in one connected workspace: organizing courses and units, creating and improving lessons, aligning to state standards, producing materials and assessments, delivering through Google Classroom and grading student responses.",
-      "Its distinguishing idea is an instructional philosophy built into the AI. New and abstract concepts are introduced through what students already know and have experienced, so they make the intellectual connection themselves, while each lesson keeps its depth, cognitive rigor and learning objective.",
-    ],
+    summary: [...verateach.problem],
     facts: [
       { label: "Role", value: role },
       { label: "Platform", value: "Web, with Google Classroom and Google Forms" },
@@ -106,6 +103,12 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
+        id: "orchestration",
+        eyebrow: "Instructional orchestration",
+        title: verateach.stories[0].title,
+        evolution: verateach.stories[0],
+      },
+      {
         id: "philosophy",
         eyebrow: "Instructional philosophy",
         title: "Meaningful entry points, with the rigor intact",
@@ -137,19 +140,16 @@ export const caseStudies: CaseStudy[] = [
         figure: { kind: "wide", image: "vtStandards" },
       },
       {
-        id: "decision",
-        eyebrow: "Product decision",
-        title: verateach.decision.title,
-        decision: verateach.decision,
+        id: "quality",
+        eyebrow: "Instructional quality",
+        title: verateach.stories[1].title,
+        evolution: verateach.stories[1],
       },
       {
-        id: "correctness",
+        id: "judgment",
         eyebrow: "Assessment and grading",
-        title: "Generated materials are checked before a student sees them",
-        body: [
-          "Assessments are structured objects with answer keys and rationales. Answer-key certification checks that each item can be answered from the material and that its key is correct; an item that can't be certified is repaired or removed, never shipped with a warning. Arithmetic and lesson timing are checked in code.",
-          "In grading, AI suggestions are stored separately from teacher scores. Only the teacher's score is returned to Google Classroom.",
-        ],
+        title: verateach.stories[2].title,
+        evolution: verateach.stories[2],
         figure: { kind: "pair", images: ["vtGrading", "vtPublish"], caption: "Grading a seeded sample class, and publishing a quiz to Google Classroom." },
       },
       {
@@ -161,8 +161,6 @@ export const caseStudies: CaseStudy[] = [
           "That foundation made controlled model migration routine. Each change was measured on a fixed set of lessons before it shipped.",
         ],
         stats: [
-          { value: "74s → 19s", label: "Lesson evaluation latency, at about 2.1× lower cost with matching rubric scores" },
-          { value: "94%", label: "Lower inference cost for lesson adaptation, 47s → 17s, in a documented model comparison" },
           { value: "1.88s → 0.57s", label: "Click-to-content navigation, 90th percentile" },
         ],
       },

@@ -1,4 +1,5 @@
 import { evolutionTitle, type EvolutionStory, type StoryStep } from "@/lib/site";
+import { VtOrchestration } from "./Diagrams";
 
 function paragraphs(body: StoryStep["body"]) {
   return typeof body === "string" ? [body] : body;
@@ -52,6 +53,7 @@ export function StoryBody({ e }: { e: EvolutionStory }) {
           ))}
         </ol>
       )}
+      {e.diagram === "vt-orchestration" && <VtOrchestration />}
       {e.result && (
         <div className="evoresult">
           <p>{e.result}</p>

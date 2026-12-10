@@ -113,6 +113,8 @@ export type EvolutionStory = {
   stats?: readonly { value: string; label: string }[];
   /* Labeled columns (problem and approach) instead of numbered steps. */
   plain?: boolean;
+  /* A diagram shown between the steps and the result. */
+  diagram?: "vt-orchestration";
 };
 /* One of several stories in a chapter: the card shows the title and what
    was accomplished; opening it shows the story. */
@@ -126,7 +128,12 @@ export const evolutionTitle = "Customer Discovery and Product Evolution";
 export const verateach = {
   kicker: "VeraTeach · Education · Web",
   title: "An intelligent instructional workspace for K–12 teachers",
-  body: "VeraTeach supports the full instructional cycle, from planning a unit to grading student work. Its philosophy is built into the AI: new and abstract ideas are grounded in what students already know and have experienced, so they make the connections themselves, while each lesson keeps its depth, cognitive rigor and learning objective.",
+  problem: [
+    "As I explored the application of AI in education, I identified an important distinction between generating educational content and developing a cohesive instructional experience.",
+    "AI could generate individual lessons, activities, and assessments, but creating an instructional unit required more than producing a collection of individually sound lessons. Each lesson needed to build upon previous instruction, introduce concepts in a logical sequence, and prepare students for subsequent learning.",
+    "Teachers needed a solution that supported instructional planning and delivery while preserving their ability to exercise professional judgment and adapt instruction to their students' needs.",
+    "VeraTeach evolved around this broader challenge.",
+  ],
   quote: "Personalization changes how students access the material, not what they are expected to learn.",
   capabilities: [
     { title: "Planning and organization", body: "Courses, classes, units and the school year in one structure the teacher controls" },
@@ -179,23 +186,82 @@ export const verateach = {
       },
     ],
   },
-  decision: {
-    title: "Redefining quality: a standard can pass every technical check and still be wrong",
-    steps: [
-      {
-        label: "The problem",
-        body: "Standards imports passed their technical checks, from expected counts to package validation, yet some did not say what the state actually published. In Ohio math, more than half of the stored standards differed from the official documents.",
-      },
-      {
-        label: "The insight",
-        body: "For a teacher, quality means fidelity to the state's own words, not a clean build. A check built on the importer's assumptions can only confirm them, so quality was redefined as agreement with the authoritative source, checked independently.",
-      },
-      {
-        label: "The result",
-        body: "Ohio math was corrected and the gaps in New Jersey and Pennsylvania repaired. Corrected frameworks are verified directly against the states' official documents, and \u201cmatching counts are not validation\u201d became a standing rule for the corpus.",
-      },
-    ],
-  } satisfies DecisionStory,
+  /* How the unit plan gives every generated component shared context. */
+  orchestration: {
+    plan: { title: "Coordinating prompt", body: "Instructional outline, learning objectives, and progression" },
+    framework: "Shared instructional framework",
+    parts: ["Lesson 1", "Lesson 2", "Lesson 3", "Lesson 4"],
+    partsLabel: "Specialized prompts generate each component within the framework",
+  },
+  stories: [
+    {
+      title: "Building a sequence, not a stack of lessons",
+      summary: "Redesigned instructional generation around prompt orchestration, coordinating individual lessons within a cohesive instructional framework.",
+      steps: [
+        {
+          label: "Evaluate",
+          body: "During development, I encountered difficulties generating cohesive instructional units. Individual lessons could be well constructed, but generating them independently did not necessarily produce a logical or consistent instructional progression.",
+        },
+        {
+          label: "Discover",
+          body: "The challenge was not simply the quality of individual AI-generated outputs. It was how the generation process established and maintained context, instructional dependencies, and learning objectives across multiple components.",
+        },
+        {
+          label: "Adapt",
+          body: [
+            "I redesigned the generation process around prompt orchestration, separating instructional planning from individual content generation.",
+            "A coordinating prompt establishes the overarching instructional outline, learning objectives, and progression. Specialized prompts then generate individual components within that shared instructional framework.",
+            "This allows each component to be developed with an understanding of its role within the broader instructional experience.",
+          ],
+        },
+      ],
+      diagram: "vt-orchestration",
+      result: "The quality of a complex AI-generated product depends not only on the quality of its individual outputs, but also on how those outputs are coordinated.",
+    },
+    {
+      title: "Improving instructional quality while reducing cost and latency",
+      summary: "Redefined instructional quality beyond technical correctness and rebuilt generation around it, while reducing generation time and inference cost.",
+      steps: [
+        {
+          label: "Evaluate",
+          body: "Quality began with fidelity. Standards imports passed their technical checks, yet some did not say what the state actually published: in Ohio math, more than half of the stored standards differed from the official documents. I redefined quality as agreement with the authoritative source and corrected the affected frameworks.",
+        },
+        {
+          label: "Discover",
+          body: "Correctness and standards alignment were necessary but not sufficient. A lesson also had to be understandable, relatable, and useful to the teacher delivering it and the students receiving it, and those qualities had to be evaluated, not assumed.",
+        },
+        {
+          label: "Adapt",
+          body: "I changed the generation approach to match. Each lesson commits to an opening grounded in what students already do, have seen, or understand as a human situation before it is written. Teachers can choose a concise Instructional Plan instead of a full guided lesson. And each AI workflow moves to a new model only when it wins on a fixed set of lessons.",
+        },
+      ],
+      result: "Quality is what teachers and students experience, not only what passes a check. Evaluating it that way made it possible to improve the instructional experience and the product's economics together.",
+      stats: [
+        { value: "650", label: "Teacher-facing words in an Instructional Plan, about half a guided lesson's 1,400" },
+        { value: "74s → 19s", label: "Lesson evaluation time, at about 2.1× lower cost with matching rubric scores" },
+        { value: "94%", label: "Lower inference cost for lesson adaptation in a documented model comparison" },
+      ],
+    },
+    {
+      title: "Designing AI to support professional judgment",
+      summary: "Designed AI-assisted grading in which AI suggests scores and only the teacher's grade reaches Google Classroom.",
+      steps: [
+        {
+          label: "The problem",
+          body: "Evaluating written responses is one of the most time-consuming parts of teaching, and a grade is a professional judgment. AI can help with the workload, but a teacher should not have to hand that judgment to a model, and generated assessments must be right before a student sees them.",
+        },
+        {
+          label: "The design",
+          body: "AI suggests scores for written answers, and those suggestions are stored separately from the teacher's own scores. Only the teacher's score is returned to Google Classroom. Teachers publish quizzes through Google Classroom and Google Forms, and student submissions come back into VeraTeach for grading.",
+        },
+        {
+          label: "Before students see it",
+          body: "Assessments carry answer keys and rationales. Answer-key certification checks that each item can be answered from the material and that its key is correct. An item that can't be certified is repaired or removed, never shipped with a warning.",
+        },
+      ],
+      result: "AI is designed to take on routine work, while the grade a student receives is always the teacher's.",
+    },
+  ] satisfies readonly Story[],
   links: [links.verateach],
 } as const;
 

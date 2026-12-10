@@ -98,3 +98,26 @@ export function GsPipeline() {
     </ol>
   );
 }
+
+/* VeraTeach: one coordinating prompt sets the plan; specialized prompts
+   write each component inside it. */
+export function VtOrchestration() {
+  const o = verateach.orchestration;
+  return (
+    <div className="orch" aria-label="Prompt orchestration">
+      <div className="orch-plan">
+        <b>{o.plan.title}</b>
+        <span>{o.plan.body}</span>
+      </div>
+      <p className="orch-link" aria-hidden="true">
+        <span>{o.framework}</span>
+      </p>
+      <ul className="orch-parts">
+        {o.parts.map((part) => (
+          <li key={part}>{part}</li>
+        ))}
+      </ul>
+      <p className="orch-label">{o.partsLabel}</p>
+    </div>
+  );
+}

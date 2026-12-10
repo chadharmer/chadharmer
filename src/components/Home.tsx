@@ -168,13 +168,14 @@ export function VeraTeachChapter() {
     <section className="chap t-vt" aria-labelledby="vt-title">
       <div className="wrap">
         <ChapterHead id="vt-title" kicker={v.kicker} title={v.title}>
-          <p>{v.body}</p>
-          <p className="quote">{v.quote}</p>
+          <Problem paragraphs={v.problem} />
         </ChapterHead>
         <Shot image="vtLesson" browser sizes={W.full} />
         <Caps items={v.capabilities} />
-        <VtPhilosophy />
-        <Decision d={v.decision} />
+        <StoryCards stories={v.stories} title={evolutionTitle} />
+        <div className="after-stories">
+          <VtPhilosophy />
+        </div>
         <LinkRow caseHref="/work/verateach" caseLabel="VeraTeach case study" links={v.links} />
       </div>
     </section>

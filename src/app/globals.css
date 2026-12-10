@@ -186,6 +186,7 @@ figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
 .evosteps b { display: block; font-size: 15.5px; color: var(--accent); margin-bottom: 6px; }
 .evosteps .n { margin-right: 8px; opacity: .7; font-variant-numeric: tabular-nums; }
 .evosteps p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--muted); }
+.evosteps p + p { margin-top: 10px; }
 .evoresult { margin-top: clamp(22px, 2.6vw, 30px); padding-top: clamp(18px, 2.2vw, 24px); border-top: 1px solid var(--line); }
 .evoresult p { margin: 0; max-width: 46em; padding-left: 16px; border-left: 3px solid var(--accent); font-family: var(--serif); font-size: clamp(18px, 1.8vw, 21px); line-height: 1.45; color: var(--fg); }
 .evopair { display: grid; grid-template-columns: repeat(var(--steps, 2), minmax(0, 1fr)); gap: 18px clamp(24px, 3vw, 44px); }
@@ -195,9 +196,21 @@ figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
 .evopoints b { display: block; font-size: 15px; color: var(--fg); margin-bottom: 2px; }
 .evopoints span { display: block; font-size: 15px; line-height: 1.5; color: var(--muted); }
 .evostats { display: flex; flex-wrap: wrap; gap: 14px clamp(28px, 4vw, 56px); margin-top: clamp(18px, 2.2vw, 24px); }
-.evostats li { list-style: none; max-width: 22em; }
+.evostats li { list-style: none; max-width: 19em; }
 .evostats b { display: block; font-size: clamp(26px, 2.6vw, 34px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--fg); }
 .evostats span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+/* VeraTeach prompt orchestration: one plan above the components it coordinates */
+.orch { margin-top: clamp(22px, 2.6vw, 30px); padding: clamp(18px, 2.2vw, 24px); border: 1px dashed color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 12px; }
+.orch-plan { padding: 14px 18px; border-radius: 10px; background: color-mix(in srgb, var(--accent) 14%, var(--card)); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); text-align: center; }
+.orch-plan b { display: block; font-size: 15.5px; color: var(--accent); }
+.orch-plan span { display: block; margin-top: 2px; font-size: 14.5px; color: var(--fg); }
+.orch-link { position: relative; margin: 0; padding: 14px 0; text-align: center; }
+.orch-link::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: color-mix(in srgb, var(--accent) 50%, transparent); }
+.orch-link span { position: relative; padding: 2px 10px; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--card); }
+.orch-parts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.orch-parts li { list-style: none; padding: 12px 10px; border-radius: 10px; border: 1px solid var(--line); text-align: center; font-size: 14.5px; font-weight: 600; color: var(--fg); }
+.orch-label { margin: 10px 0 0; text-align: center; font-size: 13.5px; color: var(--muted); }
 
 /* Several stories in one chapter: selectable cards, the open story below */
 .stories { margin-top: clamp(32px, 4vw, 48px); }
@@ -400,6 +413,7 @@ a.prod:hover { filter: brightness(1.12); }
 
 /* ================= phone ================= */
 @media (max-width: 759px) {
+  .orch-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sgrid, .sgrid.n4 { grid-template-columns: minmax(0, 1fr); }
   .scard, .spanel, .sgrid.n4 .scard:nth-child(n+5), .sgrid.n4 .spanel { grid-row: auto; }
   .spanel { margin-top: -4px; }
