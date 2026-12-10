@@ -90,6 +90,12 @@ export type Link = { label: string; href: string };
    outcome or trade-off. Shown in the homepage chapter and the case study. */
 export type DecisionStory = { title: string; steps: readonly { label: string; body: string }[] };
 
+/* Customer discovery and product evolution: what customers revealed and how
+   the product changed. Two to four steps whose labels each product chooses,
+   then the result. Shown on the homepage and in the case study. */
+export type EvolutionStory = { steps: readonly { label: string; body: string }[]; result: string };
+export const evolutionTitle = "Customer Discovery and Product Evolution";
+
 /* ------------------------------------------------------------------ */
 /*  Showcases                                                          */
 /* ------------------------------------------------------------------ */
@@ -201,13 +207,30 @@ export const rygerPlatform = {
 export const rygerResume = {
   kicker: "Ryger Resume · For job seekers",
   title: "Personalized career intelligence",
-  body: "Ryger Resume treats a person's career, not a single document, as the asset. It builds a reusable understanding of their experience from existing resumes and a Career Story in their own words, then applies it to each opportunity, so fit analysis and tailored resumes are grounded in what the person has actually done.",
+  body: "Ryger Resume treats a person's career, not a single document, as the asset. It builds a reusable understanding of their experience from existing resumes and a Career Story in their own words, then applies it to each opportunity.",
   capabilities: [
     { title: "Structured career profile", body: "Accomplishments, responsibilities, skills and evidence, organized by role" },
     { title: "Job-fit analysis", body: "Qualifications and transferable experience assessed for each role, with clear guidance on what is missing or unclear" },
     { title: "Grounded resumes", body: "Grounded in the person's documented professional experience" },
     { title: "Context that carries forward", body: "Answers given to improve fit for one job are saved to the Career Story for future opportunities" },
   ],
+  evolution: {
+    steps: [
+      {
+        label: "Evaluate",
+        body: "The initial resume generation system was developed and evaluated using a sample of existing resumes. Early customer usage, however, revealed that predefined templates could omit valuable career information. One of the first customers had a Projects section that was dropped because the template did not accommodate it.",
+      },
+      {
+        label: "Discover",
+        body: "While adding support for Projects, I continued investigating and identified a broader design limitation. Awards and other specialized sections could also be omitted, while standardized section headings could change how customers intended to represent their professional experience.",
+      },
+      {
+        label: "Adapt",
+        body: "Rather than continually adding exceptions, I redesigned the system to dynamically identify additional sections, preserve customer-defined headings, and retain relevant career information.",
+      },
+    ],
+    result: "The result was a more flexible product that adapts to the customer rather than forcing the customer to adapt to the product.",
+  } satisfies EvolutionStory,
   links: [links.rygerResume],
 } as const;
 

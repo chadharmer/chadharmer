@@ -9,7 +9,7 @@
  */
 
 import type { ImageKey } from "./images";
-import { grocerySidekick, links, readmystrip, rygerRecruiter, verateach, type DecisionStory, type Link } from "./site";
+import { evolutionTitle, grocerySidekick, links, readmystrip, rygerRecruiter, rygerResume, verateach, type DecisionStory, type EvolutionStory, type Link } from "./site";
 
 export type Theme = "vt" | "rp" | "rr" | "ry" | "rms" | "gs";
 
@@ -32,6 +32,8 @@ export type Section = {
   diagram?: Diagram;
   /* A product decision: problem, decision and outcome. */
   decision?: DecisionStory;
+  /* Customer discovery and product evolution. */
+  evolution?: EvolutionStory;
 };
 
 export type CaseStudy = {
@@ -259,6 +261,12 @@ export const caseStudies: CaseStudy[] = [
           { title: "Job-fit analysis", body: "Where the person matches, what is missing or unclear, and experience that transfers from other fields." },
           { title: "Tailored resumes", body: "Generated for a specific role, with an explanation of how the resume matches the posting." },
         ],
+      },
+      {
+        id: "evolution",
+        eyebrow: "Product management",
+        title: evolutionTitle,
+        evolution: rygerResume.evolution,
       },
       {
         id: "fit",

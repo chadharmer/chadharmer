@@ -173,6 +173,21 @@ figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
 .decision dt { font-size: 14px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
 .decision dd { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
 
+/* Customer discovery and product evolution (homepage chapters and case studies) */
+.evo { margin-top: clamp(32px, 4vw, 48px); padding: clamp(24px, 3vw, 40px); border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.evo.plain { margin-top: clamp(20px, 3vw, 32px); }
+.evo h4 { font-size: clamp(22px, 2.3vw, 28px); font-weight: 800; letter-spacing: -0.018em; line-height: 1.15; }
+.evosteps { display: grid; grid-template-columns: repeat(var(--steps, 3), minmax(0, 1fr)); gap: 18px 32px; margin-top: clamp(20px, 2.4vw, 28px); }
+.evo.plain .evosteps { margin-top: 0; }
+.evosteps li { list-style: none; position: relative; padding-top: 24px; }
+.evosteps li::after { content: ""; position: absolute; top: 0; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.evosteps li:not(:last-child)::before { content: ""; position: absolute; top: 4px; left: 9px; right: -32px; height: 1px; background: color-mix(in srgb, var(--accent) 40%, transparent); }
+.evosteps b { display: block; font-size: 15.5px; color: var(--accent); margin-bottom: 6px; }
+.evosteps .n { margin-right: 8px; opacity: .7; font-variant-numeric: tabular-nums; }
+.evosteps p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--muted); }
+.evoresult { margin-top: clamp(22px, 2.6vw, 30px); padding-top: clamp(18px, 2.2vw, 24px); border-top: 1px solid var(--line); }
+.evoresult p { margin: 0; max-width: 46em; padding-left: 16px; border-left: 3px solid var(--accent); font-family: var(--serif); font-size: clamp(18px, 1.8vw, 21px); line-height: 1.45; color: var(--fg); }
+
 /* VeraTeach */
 
 .p2a { margin-top: clamp(36px, 4vw, 52px); padding-top: clamp(28px, 3vw, 36px); border-top: 1px solid var(--line); }
@@ -348,6 +363,10 @@ a.prod:hover { filter: brightness(1.12); }
 
 /* ================= phone ================= */
 @media (max-width: 759px) {
+  .evosteps { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .evosteps li { padding: 0 0 0 26px; }
+  .evosteps li::after { top: 7px; }
+  .evosteps li:not(:last-child)::before { top: 16px; bottom: -20px; left: 4px; right: auto; width: 1px; height: auto; }
   .header nav { gap: 14px; font-size: 14.5px; }
   .header nav .optional { display: none; }
   .hero h1 { font-size: clamp(44px, 13vw, 64px); }

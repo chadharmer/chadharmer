@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Decision } from "./Decision";
+import { Evolution } from "./Evolution";
 import { GsPipeline, RygerPlatform, VtPhilosophy } from "./Diagrams";
 import { Shot } from "./Shot";
 import {
@@ -187,6 +188,7 @@ export function RygerChapters() {
             <p>{rygerResume.body}</p>
           </ChapterHead>
           <Shot image="rrFit" browser sizes={W.full} />
+          <Evolution e={rygerResume.evolution} />
           <Caps items={rygerResume.capabilities} />
           <LinkRow caseHref="/work/ryger-resume" caseLabel="Ryger Resume case study" links={rygerResume.links} />
         </div>
