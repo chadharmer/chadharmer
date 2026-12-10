@@ -236,7 +236,7 @@ export const verateach = {
         },
         {
           label: "Adapt",
-          body: "I changed the generation approach to match. Each lesson commits to an opening grounded in what students already do, have seen, or understand as a human situation before it is written. Teachers can choose a concise Instructional Plan instead of a full guided lesson. And each AI workflow moves to a new model only after it matches quality on a fixed set of lessons.",
+          body: "I changed the generation approach to match. Each lesson commits to an opening grounded in what students already do, have seen, or understand as a human situation before it is written. Teachers can choose a concise Instructional Plan instead of a full guided lesson. And I select the model for each AI workflow through comparative evaluations of instructional quality, cost, and latency: maintaining quality while materially reducing cost or latency is a meaningful improvement.",
         },
       ],
       result: "Quality is what teachers and students experience, not only what passes a check. Evaluating it that way made it possible to improve the instructional experience and the product's economics together.",
@@ -256,7 +256,10 @@ export const verateach = {
         },
         {
           label: "The design",
-          body: "AI suggests scores for written answers, and those suggestions are stored separately from the teacher's own scores. Only the teacher's score is returned to Google Classroom. Teachers publish quizzes through Google Classroom and Google Forms, and student submissions come back into VeraTeach for grading.",
+          body: [
+            "AI suggests scores for written answers, and those suggestions are stored separately from the teacher's own scores. Only the teacher's score is returned to Google Classroom. Teachers publish quizzes through Google Classroom and Google Forms, and student submissions come back into VeraTeach for grading.",
+            "Student privacy was a design constraint. VeraTeach does not store student email addresses, names, or written answers. Email addresses are hashed in memory only to match a response to the right student, and answers are read from Google at grading time. AI grading suggestions see the question and the response, never the student's name or email.",
+          ],
         },
         {
           label: "Before students see it",
