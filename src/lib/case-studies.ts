@@ -160,9 +160,6 @@ export const caseStudies: CaseStudy[] = [
           "Model choice is cheap to change and expensive to get wrong silently. Every AI call routes through a single execution layer with per-workflow model policy, provider attribution, pinned and tested prompts, and a rollback switch for each workflow.",
           "That foundation made controlled model migration routine. Each change was measured on a fixed set of lessons before it shipped.",
         ],
-        stats: [
-          { value: "1.88s → 0.57s", label: "Click-to-content navigation, 90th percentile" },
-        ],
       },
     ],
     insight: {

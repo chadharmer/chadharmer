@@ -244,6 +244,7 @@ figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
 .p2a { margin-top: clamp(36px, 4vw, 52px); padding-top: clamp(28px, 3vw, 36px); border-top: 1px solid var(--line); }
 .p2a h4 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
 .p2a > p { font-size: 16px; color: var(--muted); max-width: 54em; }
+.p2a > .quote { font-size: 19px; color: var(--fg); max-width: 46em; }
 .pmap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
 .pmap li { list-style: none; border-radius: 12px; background: var(--card); overflow: hidden; display: flex; flex-direction: column; }
 .pmap .pr { padding: 14px 16px; font-family: var(--serif); font-size: 16.5px; line-height: 1.35; min-height: 76px; margin: 0; }

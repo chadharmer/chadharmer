@@ -11,6 +11,7 @@ export function VtPhilosophy({ withIntro = true }: { withIntro?: boolean }) {
         <>
           <h4>{p.title}</h4>
           <p>{p.intro}</p>
+          <p className="quote">{verateach.quote}</p>
         </>
       )}
       <ul className="pmap" aria-label="Principles and the systems that enforce them">
