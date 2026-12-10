@@ -8,12 +8,22 @@
 
 export const site = {
   name: "Chad Harmer",
-  url: "https://chadharmer.com",
+  /* The host that answers: chadharmer.com redirects (308) to www, and social
+     crawlers read og:url and og:image from here. */
+  url: "https://www.chadharmer.com",
   email: "chadharmer@mac.com",
   linkedin: "https://www.linkedin.com/in/chad-harmer-231a0531",
   title: "Chad Harmer | Product Strategy, Business Transformation, Applied AI",
   description:
     "Fifteen years of enterprise product management, process management and business transformation, and AI products taken from concept to production in education, recruiting, computer vision and food intelligence.",
+  /* Link previews (Open Graph and X/Twitter). Owner copy: keeps serial commas. */
+  social: {
+    title: "Chad Harmer | Product Strategy, Business Transformation, and Applied AI",
+    description:
+      "Beyond the Prototype. Five AI products in production, with case studies exploring customer problems, product decisions, AI evaluation, commercial viability, and lessons learned.",
+    /* Same text as src/app/opengraph-image.alt.txt and twitter-image.alt.txt. */
+    imageAlt: "Chad Harmer — Product Strategy | Business Transformation | Applied AI — Beyond the Prototype — chadharmer.com",
+  },
 } as const;
 
 export const nav = [

@@ -4,13 +4,33 @@ import Image from "next/image";
 import { caseStudies } from "@/lib/case-studies";
 import { images, type ImageKey } from "@/lib/images";
 import { BeyondPrototype } from "@/components/Home";
-import { readmystrip, workIntro } from "@/lib/site";
+import { readmystrip, site, workIntro } from "@/lib/site";
 
+const description =
+  "Case studies: VeraTeach, Ryger Resume and Ryger Recruiter on the Ryger platform, ReadMyStrip and Grocery Sidekick.";
+
+/* Its own Open Graph block, so a shared /work link does not carry the
+   homepage's og:url and title. A page-level openGraph replaces the inherited
+   file-based image, so the site card is named here. */
 export const metadata: Metadata = {
   title: "Work",
-  description:
-    "Case studies: VeraTeach, Ryger Resume and Ryger Recruiter on the Ryger platform, ReadMyStrip and Grocery Sidekick.",
+  description,
   alternates: { canonical: "/work" },
+  openGraph: {
+    title: "Work · Chad Harmer",
+    description,
+    url: "/work",
+    siteName: "Chad Harmer",
+    type: "website",
+    locale: "en_US",
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: site.social.imageAlt }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Work · Chad Harmer",
+    description,
+    images: [{ url: "/twitter-image.png", width: 1200, height: 630, alt: site.social.imageAlt }],
+  },
 };
 
 const families = ["VeraTeach", "Ryger", "ReadMyStrip", "Grocery Sidekick"] as const;

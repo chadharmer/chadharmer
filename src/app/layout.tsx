@@ -30,8 +30,8 @@ export const metadata: Metadata = {
   authors: [{ name: site.name }],
   alternates: { canonical: "/" },
   openGraph: {
-    title: site.title,
-    description: site.description,
+    title: site.social.title,
+    description: site.social.description,
     url: site.url,
     siteName: site.name,
     type: "website",
@@ -39,8 +39,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: site.title,
-    description: site.description,
+    title: site.social.title,
+    description: site.social.description,
   },
 };
 
