@@ -3,7 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { caseStudies } from "@/lib/case-studies";
 import { images, type ImageKey } from "@/lib/images";
-import { readmystrip, selectedWork } from "@/lib/site";
+import { BeyondPrototype } from "@/components/Home";
+import { readmystrip, workIntro } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -66,7 +67,12 @@ export default function WorkIndex() {
     <>
       <div className="wrap pagehead">
         <h1>Work</h1>
-        <p>{selectedWork.intro}</p>
+        <p>{workIntro}</p>
+      </div>
+      <div className="beyond-work">
+        <div className="wrap">
+          <BeyondPrototype />
+        </div>
       </div>
       {families.map((family) => {
         const items = caseStudies.filter((c) => c.family === family);

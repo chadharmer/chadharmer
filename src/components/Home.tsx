@@ -6,6 +6,7 @@ import { Shot } from "./Shot";
 import {
   accomplishments,
   approach,
+  beyondPrototype,
   contact,
   grocerySidekick,
   hero,
@@ -82,6 +83,27 @@ function ChapterHead({ id, kicker, title, children }: { id: string; kicker: stri
   );
 }
 
+/* Shared by the homepage (inside the hero, before the product showcase) and
+   /work (above the product families). Only the homepage links on to /work. */
+export function BeyondPrototype({ home = false }: { home?: boolean }) {
+  const b = beyondPrototype;
+  return (
+    <section className={home ? "beyond beyond-home" : "beyond"} aria-labelledby="beyond-title">
+      <h2 id="beyond-title">{b.title}</h2>
+      <div className="copy">
+        {b.paragraphs.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+        {home && (
+          <Link className="quiet" href={b.homeLink.href}>
+            {b.homeLink.label}
+          </Link>
+        )}
+      </div>
+    </section>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 
 export function Hero() {
@@ -112,6 +134,8 @@ export function Hero() {
           </li>
         ))}
       </ul>
+
+      <BeyondPrototype home />
 
       <div className="sectionhead" id="work">
         <h2>{selectedWork.title}</h2>

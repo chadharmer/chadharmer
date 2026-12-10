@@ -141,6 +141,15 @@ figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
 .sectionhead h2 { font-size: clamp(28px, 3.2vw, 40px); font-weight: 800; }
 .sectionhead p { font-size: 17px; color: var(--ink-muted); margin: 0; }
 
+/* "Beyond the Prototype": headline beside copy, shared by the homepage and /work. */
+.beyond { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 40px; align-items: start; }
+.beyond h2 { font-size: clamp(28px, 3.2vw, 40px); font-weight: 800; }
+.beyond .copy p { font-size: 17px; line-height: 1.6; color: var(--ink-muted); max-width: 40em; }
+.beyond .quiet { display: inline-block; margin-top: 6px; font-size: 15px; text-decoration: none; color: var(--ink-muted); border-bottom: 1px solid color-mix(in srgb, currentColor 45%, transparent); padding-bottom: 1px; }
+.beyond .quiet:hover { color: var(--ink-fg); }
+.beyond-home { padding-bottom: clamp(56px, 8vw, 112px); }
+.beyond-work { border-top: 1px solid var(--ink-line); padding: clamp(32px, 4vw, 48px) 0; }
+
 /* ---------- product chapters ---------- */
 .chap { padding: clamp(48px, 6vw, 88px) 0; }
 .chap h2, .chap h3.title { font-size: clamp(26px, 2.6vw, 34px); font-weight: 800; letter-spacing: -0.022em; line-height: 1.1; }
@@ -347,7 +356,7 @@ a.prod:hover { filter: brightness(1.12); }
   .proof { gap: 22px 14px; }
   .proof li { padding: 0 !important; border: 0 !important; }
   .proof .v { white-space: normal; font-size: 27px; }
-  .sectionhead, .chead, .ophead, .ms .label, .contact .row, .csec .head, .csec .withaside { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .sectionhead, .beyond, .chead, .ophead, .ms .label, .contact .row, .csec .head, .csec .withaside { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .caps, .pmap, .found, .prods, .pipe, .practices, .points, .facts, .fig-pair { grid-template-columns: minmax(0, 1fr); }
   .caps { gap: 14px; }
   .pmap .pr { min-height: 0; }

@@ -45,6 +45,23 @@ export const selectedWork = {
     "Five products I conceived, designed and brought to production, each applying AI to a different customer need, with the decisions that shaped them.",
 } as const;
 
+/* The /work page states ownership only; "Beyond the Prototype" carries the rest. */
+export const workIntro = "Five products I conceived, designed and brought to production." as const;
+
+/* Shown in full on both the homepage and /work. Owner copy: keeps serial
+   commas. "Pay for" is owner-confirmed for ReadMyStrip and Grocery Sidekick;
+   publish no revenue or subscriber counts alongside it. */
+export const beyondPrototype = {
+  title: "Beyond the Prototype",
+  paragraphs: [
+    "Building an impressive AI demonstration has become increasingly accessible. Delivering a reliable product that real customers trust, use, and pay for is a different challenge.",
+    "My portfolio spans multiple industries, each presenting distinct customer, business, and technical challenges. These products reflect my ability to develop expertise in unfamiliar domains, solve complex problems, and identify where AI delivers meaningful customer value.",
+    "My work extends beyond launch. I build evaluation and monitoring frameworks to understand both AI performance and the actual customer journey: what works, what doesn't, where customers encounter friction, and where they abandon the process. These insights drive ongoing product improvements, technical decisions, and roadmap priorities.",
+    "I welcome the opportunity to provide test account access to my live products and discuss the decisions, challenges, and lessons behind them.",
+  ],
+  homeLink: { label: "Explore the products, challenges, and lessons learned", href: "/work" },
+} as const;
+
 export const links = {
   verateach: { label: "verateach.com", href: "https://verateach.com" },
   rygerResume: { label: "ryger.app/resume", href: "https://www.ryger.app/resume" },
